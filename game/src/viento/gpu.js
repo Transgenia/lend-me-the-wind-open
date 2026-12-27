@@ -1,6 +1,7 @@
+import {openDevice} from '../device.js'
 // WebGPU is a progressively loaded renderer. World simulation and assets have one owner.
 import {bloom} from 'three/addons/tsl/display/BloomNode.js'
-import {RenderPipeline,UnsignedByteType,HalfFloatType,WebGPURenderer, MeshBasicNodeMaterial, Mesh, PlaneGeometry, Vector3, DoubleSide, BackSide} from 'three/webgpu'
+import {RenderPipeline, MeshBasicNodeMaterial, Mesh, PlaneGeometry, Vector3, DoubleSide, BackSide} from 'three/webgpu'
 import {pass,screenUV,uniform,texture,uv,positionWorld,positionLocal,vec2,vec3,vec4,attribute,reflector,wgslFn} from 'three/tsl'
 
 const mountain=wgslFn(`
@@ -127,12 +128,12 @@ fn shapeLake(shine: vec3f, point: vec2f, z: f32, n: vec2f, flowers: f32, drift: 
  let glints=vec3f(1.,.43,.088)*threads*(.068+wave*.72);
  return (base+glints+specks+vec3f(1.,.76,.41)*drift.z)*drift.w;
 }`)
-function lake(grain,compact){
+function lake(grain,compact,economy){
  const u={grain:{value:grain},time:uniform(0),speed:uniform(0),boat:uniform(new Vector3()),heading:uniform(1),purple:uniform(0)}
  const mat=new MeshBasicNodeMaterial()
  mat.uniforms=u
  const water=new Mesh(new PlaneGeometry(240,64),mat)
- const ref=reflector({resolutionScale:compact?.37:.64,bounces:false})
+ const ref=reflector({resolutionScale:compact?.37:economy?.43:.64,bounces:false})
  water.add(ref.target)
  const p=positionWorld.xz.mul(vec2(2.57,15.7))
  const a=texture(grain,p.add(vec2(-.86,-1.12).mul(u.time)).div(128)).r
@@ -146,12 +147,15 @@ function lake(grain,compact){
  return water
 }
 
-// The bright lamps and sunlit blossoms share a restrained glow on discrete GPUs.
+// The bright lamps and sunlit blossoms share a restrained glow in full-detail scenes.
 // The DOM and all navigation glyphs stay sharp over this pass.
-function goldHour(gl,scene,cam,i){
+function goldHour(gl,scene,cam,i,economy){
  const renderPass=pass(scene,cam)
  const base=renderPass.getTextureNode('output')
  const glow=bloom(base,(i===4||i===14)?.307:.194,.36,.52)
+ // The glow is deliberately diffuse. A quarter-resolution pass keeps
+ // the lights and colour grading while reducing bandwidth on slower adapters.
+ if(economy)glow.setResolutionScale(.25)
  const centred=screenUV.sub(.5)
  const edges=centred.dot(centred).mul(.53).oneMinus()
  const graded=base.rgb.mul(vec3(1.01,.98,1.04)).add(glow.rgb.mul(vec3(1.04,.88,.91)))
@@ -160,22 +164,11 @@ function goldHour(gl,scene,cam,i){
  return {render:()=>pipeline.render(),release(){pipeline.dispose();glow.dispose();renderPass.dispose()}}
 }
 export async function createGPU(canvas,recover){
- // Chromium on Windows delegates GPU selection to its host process.
- const adapter=await navigator.gpu.requestAdapter()
- if(!adapter||adapter.info?.isFallbackAdapter)throw Error('No hardware WebGPU')
- const light=adapter.info?.vendor==='intel'
- const gl=new WebGPURenderer({canvas,antialias:!light,alpha:false,outputBufferType:light?UnsignedByteType:HalfFloatType})
+ const hardware=await openDevice(canvas,recover)
+ const {gl,compact}=hardware
  try{
-   await gl.init()
-   const device=gl.backend.device
-   if(!gl.backend.isWebGPUBackend||!device||device.adapterInfo?.isFallbackAdapter)throw Error('No hardware WebGPU')
-   const vendor=device.adapterInfo?.vendor||'hardware'
-   const compact=vendor==='intel'||canvas.clientWidth<740||matchMedia('(pointer:coarse) and (max-width: 960px)').matches
-   const fail=info=>recover(info?.message||'WebGPU device unavailable')
-   gl.onDeviceLost=fail
-   gl.onError=fail
    let optics
-   return {gl,vendor,compact,light,mirror:grain=>lake(grain,compact),
+   return {...hardware,mirror:grain=>lake(grain,compact,hardware.economy),
     render(scene,cam){if(optics)optics.render();else gl.render(scene,cam)},
     clear(){optics?.release();optics=undefined},
     prepare(scene,cam,i){
@@ -186,10 +179,10 @@ export async function createGPU(canvas,recover){
          old.dispose()
        }
      })
-     if(!compact&&i!==30)optics=goldHour(gl,scene,cam,i)
+     if(!compact&&i!==30)optics=goldHour(gl,scene,cam,i,hardware.economy)
    }}
  } catch(error){
-   try{gl.dispose()}catch{}
+   hardware.dispose()
    throw error
  }
 }

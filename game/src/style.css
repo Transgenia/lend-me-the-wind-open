@@ -71,3 +71,7 @@ dialog::backdrop{background:#051129aa}dialog h2{font:italic 36px Georgia,serif;m
 @media (max-width:720px){.help{gap:12px;font-size:12px;bottom:14px}.brand{gap:7px}.brand svg{width:32px}nav{gap:5px}.brand span{font-size:8px}}
 @media(max-width:510px){.help{flex-wrap:wrap;justify-content:center;row-gap:14px}.brand svg{display:none}.brand h1{font-size:18px}nav{gap:3px}.brand{top:17px;max-width:40vw}.brand span{letter-spacing:.11em}.touch{left:12px;right:12px}}
 @media(max-height:490px){.brand,nav{top:10px}.brand h1{font-size:20px}.touch{bottom:9px}.touch button{min-width:52px;height:52px}.help{bottom:13px;font-size:12px}}
+/* On narrow touch screens keep the title above the action cue. */
+@media (orientation:portrait) and (max-width:360px){
+  .brand h1{font-size:clamp(14px,4.8vw,17px);white-space:nowrap}
+}

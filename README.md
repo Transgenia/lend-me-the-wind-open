@@ -4,7 +4,7 @@
 
 It is Lía and Nico’s last night in Tepic, Mexico. She wants to take the sky with her. He folds the corner of a map into a paper boat. You decide where the wind goes.
 
-[Play the alpha](https://transgenia.org/lend-me-the-wind/) · [Illustrated edition](https://transgenia.org/lend-me-the-wind/?view=paper) · [How it works](docs/architecture.md) · [Prompts](docs/prompts/README.md) · [Lessons from playtesting](docs/field-notes.md)
+[Play the alpha](https://transgenia.org/lend-me-the-wind/) · [Illustrated edition](https://transgenia.org/lend-me-the-wind/?view=paper) · [Graphics settings](docs/graphics.md) · [How it works](docs/architecture.md) · [Prompts](docs/prompts/README.md) · [Lessons from playtesting](docs/field-notes.md)
 
 ![A curved street of Tejados seen from orbit, with a small house above Tepic’s mountains](docs/images/tejados.jpg)
 
@@ -31,6 +31,10 @@ npm run preview
 Serve the complete `game/dist/` folder over HTTP. The opening and the map share an origin. Keep the directory structure, including `mapa/index.html`. The build writes a list of output files and their SHA-256 digests to `dist/manifest.json`. A rebuild verifies the previous output first. If you added or changed files inside `dist/`, move your copy somewhere safe before building again. The game uses ES modules, so opening a source HTML file directly from disk will not work.
 
 **What you get.** The community edition includes the story in English, the game’s 3D meshes, the illustrated renderer, the minigames and procedural sound. The hosted edition also carries voice performances and films. The community build uses timed captions and works independently of those files. Progress stays in the current tab.
+
+## Graphics
+
+The game starts in 3D and tries WebGPU from the first courtyard scene on a supported, secure origin. A device without WebGPU can still play using WebGL 2 or the illustrated edition. The pause screen shows the active renderer and the size of the drawing buffer. See [graphics settings and tests](docs/graphics.md) for the optional detail levels.
 
 ## Your first trip
 

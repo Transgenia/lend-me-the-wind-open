@@ -1,3 +1,4 @@
+import {graphicsOptions,pixelController} from '../graphics.js'
 import {webglSurface} from '../webgl-surface.js'
 import {planetWeather} from './idle-planets-space.js'
 import {sets,finaleSet} from './finale/set.js'
@@ -188,9 +189,15 @@ export function createIsland(i,compact=false){
 }
 
 export function theatre(canvas,gpu=null){
+  const settings=gpu||graphicsOptions(new URLSearchParams(location.search),canvas.clientWidth||innerWidth,matchMedia('(pointer:coarse)').matches)
+  const pixels=pixelController(settings)
+  let dpr=0
   const gl=gpu?.gl||webglSurface(canvas)
   if(!gl)throw Error('No WebGL 2 context')
-  gl.shadowMap.enabled=!gpu?.light;gl.shadowMap.type=T.PCFShadowMap
+  // On a low-power adapter keep the contact shadows drawn by the characters.
+  // Rendering every tree from the light a second time costs a full geometry pass.
+  gl.shadowMap.enabled=!gpu?.light&&!gpu?.economy
+  gl.shadowMap.type=T.PCFShadowMap
   gl.outputColorSpace=T.SRGBColorSpace
   const cam=new T.PerspectiveCamera(40,1,.08,123)
   let nextStreet=null,world,which=-1,width=0,height=0,aim=V(),eye=V(),start=true,drag=0
@@ -223,11 +230,14 @@ export function theatre(canvas,gpu=null){
   }
   function render(s,t,mode,dt,fly=0,orbit=false,still=false,sideView=false){
     change(mode==='finale'?sets[s.part]:mode==='roam'?10+s.i:mode==='flight'?30:s.i,s)
-    if(width!==canvas.clientWidth||height!==canvas.clientHeight){
+    const reframed=width!==canvas.clientWidth||height!==canvas.clientHeight||dpr!==devicePixelRatio
+    if(reframed||pixels.observe()){
       width=canvas.clientWidth;height=canvas.clientHeight
-      gl.setPixelRatio(Math.min(devicePixelRatio||1,Math.sqrt((gpu?.compact?875000:2450000)/(width*height)),2))
+      if(!width||!height)return
+      dpr=devicePixelRatio
+      gl.setPixelRatio(pixels.resize(width,height,dpr))
       gl.setSize(width,height,false)
-      cam.aspect=width/height;cam.updateProjectionMatrix();start=true
+      if(reframed){cam.aspect=width/height;cam.updateProjectionMatrix();start=true}
     }
     const mix=sideView?1:0
     const fov=mode==='flight'?cam.fov:40-5*mix
@@ -295,14 +305,16 @@ export function theatre(canvas,gpu=null){
     world.update(s,t,cam,fly,mode)
     if(gpu)gpu.render(world.scene,cam);else gl.render(world.scene,cam)
   }
-  return {render,api:gpu?'webgpu':'webgl',vendor:gpu?.vendor||'',dispose(){nextStreet=null;disposeScene();gl.dispose()},turn(delta){drag=clamp(drag+delta,-PI,PI)},get info(){return gl.info.render},get world(){return world},cam}
+  return {render,api:gpu?'webgpu':'webgl',vendor:gpu?.vendor||'',quality:settings.quality,dispose(){nextStreet=null;disposeScene();if(gpu)gpu.dispose();else gl.dispose()},turn(delta){drag=clamp(drag+delta,-PI,PI)},get info(){return gl.info.render},get world(){return world},cam}
 }
 
 export async function startStage(canvas,preferGPU=false,recover=()=>{}){
   await Promise.all([openWorkshop(),globes().catch(()=>null)])
   if(preferGPU&&isSecureContext&&navigator.gpu){
     const {createGPU}=await import('./gpu.js')
-    return theatre(canvas,await createGPU(canvas,recover))
+    const gpu=await createGPU(canvas,recover)
+    try{return theatre(canvas,gpu)}
+    catch(error){gpu.dispose();throw error}
   }
   return theatre(canvas)
 }
