@@ -1,3 +1,4 @@
+import {graphicsOptions,pixelController} from './graphics.js'
 import {webglSurface} from './webgl-surface.js'
 import {tepicHorizon,miniature} from './viento/horizon-space.js'
 import {seatAt,seatOn} from './viento/seats.js'
@@ -20,10 +21,13 @@ import {illustrated} from './illustrated.js'
 const {sin,cos,PI}=Math
 const clamp=T.MathUtils.clamp
 const smooth=T.MathUtils.smoothstep
-export async function makeWorld(canvas,onCameraMove){
-  const paper=new URLSearchParams(location.search).get('view')==='paper'
-  const renderer=!paper&&webglSurface(canvas)
+export async function makeWorld(canvas,onCameraMove,device=null,drawOnPaper=false){
+  const query=new URLSearchParams(location.search)
+  const paper=drawOnPaper||query.get('view')==='paper'
+  const renderer=!paper&&(device||webglSurface(canvas))
   if(!renderer)return illustrated(canvas)
+  const profile=graphicsOptions(query,innerWidth,matchMedia('(pointer:coarse)').matches)
+  const pixels=pixelController({...profile,economy:device?.economy})
   renderer.outputColorSpace=T.SRGBColorSpace
   const scene=new T.Scene()
   const horizonTick=tepicHorizon(scene,{house:false,planets:true})
@@ -70,7 +74,7 @@ export async function makeWorld(canvas,onCameraMove){
   const prologue=opening(scene,lia,nico,hull)
   const relayFan=nico.fan.clone()
   scene.add(relayFan)
-  let act,walkY=null,assetError=false,loading
+  let act,walkY=null,assetError=false,loading,released=false
   function loadAct(){
     if(!loading){
       assetError=false
@@ -80,7 +84,12 @@ export async function makeWorld(canvas,onCameraMove){
         loader.loadAsync(base+'tepic-orbit.glb'),
         loader.loadAsync(base+'dawn-orbit.glb')
       ])
-        .then(async models=>{act=await makePassage(renderer,plate,model.scene,windowsWorld.scene,terracesWorld.scene,models,targets)})
+        .then(async models=>{
+          // The browser may have switched to another renderer during a fetch.
+          if(released)return
+          const passage=await makePassage(renderer,plate,model.scene,windowsWorld.scene,terracesWorld.scene,models,targets)
+          if(!released)act=passage
+        })
         .catch(error=>{assetError=true;loading=null;console.error(error)})
     }
     return loading
@@ -102,7 +111,7 @@ export async function makeWorld(canvas,onCameraMove){
     const w=canvas.clientWidth,h=Math.max(1,canvas.clientHeight)
     aspect=w/h
     low=lightweight||w<900
-    renderer.setPixelRatio(Math.min(low?1.25:1.65,window.devicePixelRatio,Math.sqrt(2150000/w/h)))
+    renderer.setPixelRatio(pixels.resize(w,h,devicePixelRatio))
     renderer.setSize(w,h,false)
     viewer.aspect=aspect
     viewer.fov=35
@@ -115,7 +124,8 @@ export async function makeWorld(canvas,onCameraMove){
   function draw(s,controls,delta,story){
     // Prime the reflection pass and the walking shaders before presenting the title.
     // The real title replaces both draws synchronously, before the first browser paint.
-    if(renderCount===0){
+    if(pixels.observe())resize()
+    if(renderCount===0&&!device){
       haven(0)
       lanes.warm()
     }
@@ -345,5 +355,6 @@ export async function makeWorld(canvas,onCameraMove){
     renderCount++
     return clamp(hull.position.clone().project(viewer).x,-1,1)
   }
-  return {draw,gauge,targets,loadAct,get ready(){return !!act},get failed(){return assetError},stats:()=>({...stageStats,nicoScale:nico.actor.scale.x,nicoFanAngle:nico.fan.rotation.z,nicoShadow:nico.shadow.visible,walkY,distantVisible,facingYaw,gripGapM:gap,planetVisible:visible,renderCount,triangles:renderer.info.render.triangles,boatX:hull.position.x,boatY:hull.position.y,boatZ:hull.position.z})}
+  return {draw,gauge,targets,loadAct,api:device?'webgpu':'webgl',vendor:device?.vendor||'',quality:profile.quality,
+    dispose(){released=true;removeEventListener('resize',resize);renderer.dispose()},get ready(){return !!act},get failed(){return assetError},stats:()=>({...stageStats,nicoScale:nico.actor.scale.x,nicoFanAngle:nico.fan.rotation.z,nicoShadow:nico.shadow.visible,walkY,distantVisible,facingYaw,gripGapM:gap,planetVisible:visible,renderCount,triangles:renderer.info.render.triangles,boatX:hull.position.x,boatY:hull.position.y,boatZ:hull.position.z})}
 }

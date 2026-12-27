@@ -393,7 +393,7 @@ export function makeHaven(renderer,plate) {
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.05,130)
   const noise=windTexture()
   canalSteps(scene,batch)
-  const sky=dawn(scene,plate,noise),water=lake(scene,noise),stars=glints(scene)
+  const sky=dawn(scene,plate,noise),water=(renderer.lake||lake)(scene,noise),stars=glints(scene)
   scene.add(new T.HemisphereLight(0xffecfc,0xb2799d,1.74))
   const key=new T.DirectionalLight(0xffcb84,1.81)
   const rim=new T.DirectionalLight(0xff9c47,2.53)

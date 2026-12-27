@@ -40,9 +40,18 @@ function water(scene,river,noise,uniforms){
       uniform vec3 vessel;
       varying vec3 vPos;
       varying vec2 st;
+      varying float tall;
       void main(){
         st=uv;
         vec3 p=position;
+        // A portrait lens backs away from the pier. Keep the tessellation
+        // under the boat and spread just the outer lake vertices toward it.
+        float aspect=projectionMatrix[1][1]/projectionMatrix[0][0];
+        tall=1.-smoothstep(1.25,1.54,aspect);
+        if(flow<.5){
+          vec2 apron=max(abs(p.xz)-vec2(7.,5.),vec2(0.));
+          p.xz+=tall*sign(p.xz)*apron*apron*vec2(.68,.20);
+        }
         float r=length(p.xz-vessel.xz);
         float h=sin(10.*p.z+4.*p.x-clock*3.)*.007+sin(15.*p.x-clock*3.6)*.004;
         h+=sin(r*31.-clock*6.)*.014*exp(-r*3.);
@@ -53,6 +62,7 @@ function water(scene,river,noise,uniforms){
     fragmentShader:`
       varying vec3 vPos;
       varying vec2 st;
+      varying float tall;
       uniform float clock,wind,flow;
       uniform sampler2D noiseTex;
       uniform vec3 vessel;
@@ -80,7 +90,13 @@ function water(scene,river,noise,uniforms){
         col+=flow*edge*vec3(.66,.84,.95)*(.33+.56*b);
         col+=flow*vec3(1.,.73,.48)*smoothstep(.92,1.,side+(.49-b)*.15);
         if(flow<.5){
-          float end=(1.-smoothstep(.55,2.51,-vPos.z+.059*sin(2.1*vPos.x)))*(1.-smoothstep(3.6,9.,vPos.z));
+          // The far shore still softens into the sky. At our feet reduce
+          // the reflected light instead of exposing the valley behind it.
+          float bank=1.-smoothstep(.55,2.51,-vPos.z+.059*sin(2.1*vPos.x));
+          float front=smoothstep(3.6,9.,vPos.z);
+          float end=bank*(1.-front*(1.-tall));
+          vec3 deep=vec3(.011,.046,.107)+vec3(.023,.064,.082)*ripple;
+          col=mix(col,deep,tall*smoothstep(3.6,24.,vPos.z)*.86);
           if(end<.01)discard;
           gl_FragColor=vec4(col,end);
         }else gl_FragColor=vec4(col,1.);
@@ -103,7 +119,7 @@ function specks(scene,n,color,size){
   points.frustumCulled=false
   points.renderOrder=3
   scene.add(points)
-  return {attribute,geo}
+  return {attribute,geo,points}
 }
 export function makeRiver(scene){
   const rnd=seeded(77)
@@ -176,6 +192,7 @@ export function makeRiver(scene){
         trail.attribute.setXYZ(j++,p.x+spread*item.across.x-age*.025,p.y+.025+.011*sin(j*4+s.t*6),p.z+spread*item.across.z)
       }
     }
+    trail.points.visible=j>0
     trail.geo.setDrawRange(0,j);trail.attribute.needsUpdate=true
   }
 }

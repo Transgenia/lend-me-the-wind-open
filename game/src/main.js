@@ -1,3 +1,4 @@
+import {wantsWebGPU} from './graphics.js'
 import {deckLife} from './deck-life.js'
 import {patioJump,patioStep} from './patio.js'
 import {createIdleClock,listenForActivity} from './idle-clock.js'
@@ -16,7 +17,7 @@ import {discover,testing} from './discover.js'
 import {started,reached,illustrated} from './measure.js'
 
 const el=id=>document.getElementById(id)
-const canvas=document.querySelector('canvas')
+let canvas=document.querySelector('canvas')
 const params=new URLSearchParams(location.search)
 const targetHz=60
 const ui=el('hud'),menu=el('menu'),setup=el('setup')
@@ -100,7 +101,7 @@ const hint=el('hint'),guide=el('guide'),dialogue=el('dialogue')
 const moveHelp=el('moveLabel').parentElement
 const handButton=document.querySelector('[data-input=grip]')
 const rightButton=document.querySelector('[data-input=right]')
-const camera={free:false,dx:0,dy:0}
+const camera={free:params.get('camera')!=='2.5'&&params.get('view')!=='paper',dx:0,dy:0}
 const keys=new Set(),pointers=new Map()
 const idleClock=createIdleClock(),touching=listenForActivity(idleClock)
 const onDeck=deckLife(),firstBoat={solo:true}
@@ -188,6 +189,17 @@ function showMenu(){
   journal(state,touchQuery.matches)
   sailingLog(state)
   mixer?.pause()
+  if(world.api){
+    // Visible diagnostics stay in the pause screen. No hardware data is sent.
+    let info=el('currentRenderer')
+    if(!info&&el('credit')?.after){
+      info=document.createElement('small')
+      info.id='currentRenderer'
+      el('credit').after(info)
+    }
+    if(info)info.textContent=(world.api==='webgpu'?'WebGPU':'WebGL 2')+
+      (world.vendor?' · '+world.vendor.toUpperCase():'')+' · '+canvas.width+' × '+canvas.height+' · '+world.quality
+  }
   menu.showModal()
   menu.scrollTop=0
 }
@@ -586,7 +598,16 @@ function bind(){
       if(pointers.has(e.pointerId))showMenu()
     })
   }
-  let drag=null
+  bindSurface()
+  window.addEventListener('pointercancel',e=>{
+    if(pointers.has(e.pointerId)||drag?.id===e.pointerId){drag=null;showMenu()}
+  })
+  window.addEventListener('blur',()=>{drag=null;showMenu()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)showMenu()})
+  window.addEventListener('pagehide',e=>{if(!e.persisted)mixer?.dispose()})
+}
+let drag=null,restoring=false
+function bindSurface(){
   canvas.addEventListener('pointerdown',e=>{
     if(paused||story.stage!=='play')return
     sound()
@@ -601,16 +622,92 @@ function bind(){
     drag.x=e.clientX;drag.y=e.clientY
   })
   canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null})
-  window.addEventListener('pointercancel',e=>{
-    if(pointers.has(e.pointerId)||drag?.id===e.pointerId){drag=null;showMenu()}
-  })
-  window.addEventListener('blur',()=>{drag=null;showMenu()})
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)showMenu()})
-  window.addEventListener('pagehide',e=>{if(!e.persisted)mixer?.dispose()})
+  if(world.api==='webgl')canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault()
+    if(event.target===canvas)recoverSurface(true)
+  },{once:true})
+}
+function freshSurface(){
+  const next=canvas.cloneNode(false)
+  canvas.replaceWith(next)
+  drag=null;canvas=next
+}
+function labelSurface(){
+  const api=world.illustrated?'paper':world.api||'webgl'
+  if(canvas.dataset){
+    canvas.dataset.graphics=api
+    canvas.dataset.gpuVendor=world.vendor||''
+  }
+  if(world.illustrated){
+    illustrated()
+    el('view').hidden=el('orbitHelp').hidden=el('orbitTips').hidden=true
+    el('edition').textContent='Illustrated edition · Try 3D'
+    el('edition').href='./'+(location.protocol==='file:'?location.pathname.split('/').at(-1):'')
+  }
+  viewLabel()
+}
+const settleCamera=()=>{camera.dx=camera.dy=0}
+async function openSurface(prefer,forcePaper=false){
+  if(prefer){
+    let gpu,trial,failed=false
+    const target=canvas
+    try{
+      const {openCourtyard}=await import('./courtyard-gpu.js')
+      gpu=await openCourtyard(target,()=>{
+        failed=true
+        if(canvas===target&&trial&&world===trial)queueMicrotask(()=>recoverSurface(false))
+      })
+      trial=await makeWorld(target,settleCamera,gpu)
+      trial.draw(state,camera,0,story)
+      if(failed)throw Error('WebGPU device lost during startup')
+      return trial
+    }catch(e){
+      if(trial)trial.dispose?.()
+      else gpu?.dispose()
+      console.warn('Opening the courtyard in WebGL 2.',e.message)
+      freshSurface()
+    }
+  }
+  let trial
+  try{
+    trial=await makeWorld(canvas,settleCamera,null,forcePaper)
+    trial.draw(state,camera,0,story)
+    return trial
+  }catch(error){
+    if(forcePaper||trial?.illustrated)throw error
+    trial?.dispose?.()
+    console.warn('Using the illustrated courtyard.',error.message)
+    freshSurface()
+    const paper=await makeWorld(canvas,settleCamera,null,true)
+    paper.draw(state,camera,0,story)
+    return paper
+  }
+}
+async function recoverSurface(paper){
+  if(restoring||world?.illustrated)return
+  restoring=true
+  const previous=world,focused=document.activeElement===canvas
+  try{
+    const reload=previous.ready||state.travel===1||story.stage!=='title'
+    clearInput()
+    freshSurface()
+    const next=await openSurface(false,paper)
+    if(reload)await next.loadAct()
+    world=next
+    previous.dispose?.()
+    labelSurface()
+    bindSurface()
+    if(focused)canvas.focus({preventScroll:true})
+    last=drawn=acc=0
+  }catch(error){
+    console.warn('Unable to restore this view.',error.message)
+    el('loading').textContent='The scene could not be restored. Reload to try again.'
+    el('loading').hidden=false
+  }finally{restoring=false}
 }
 function frame(now){
   requestAnimationFrame(frame)
-  if(paused||voyage.pending)return
+  if(restoring||paused||voyage.pending)return
   const elapsed=last?Math.min(.5,(now-last)/1000):0
   last=now
   acc+=elapsed
@@ -639,22 +736,23 @@ function frame(now){
   }
   ui.hidden=!playing||!visible||entering||landing
   rest(now,playing,dt)
-  const pan=world.draw(state,camera,dt,story)
+  let pan
+  try{pan=world.draw(state,camera,dt,story)}
+  catch(error){
+    if(world.api!=='webgpu')throw error
+    console.warn('Continuing this scene in WebGL 2.',error.message)
+    recoverSurface(false)
+    return
+  }
   mixer?.ambience({story:story.spoken&&!!story.voice,still:camera.steady,volume:state.ambienceLevel??.13})
   mixer?.update(state,pan)
   if(playing&&visible)hints()
   if(playing)voyage.update(state)
 }
 async function init(){
-  world=await makeWorld(canvas,()=>{camera.dx=camera.dy=0})
-  if(world.illustrated){
-    illustrated()
-    el('view').hidden=el('orbitHelp').hidden=el('orbitTips').hidden=true
-    el('edition').textContent='Illustrated edition · Try 3D'
-    el('edition').href='./'+(location.protocol==='file:'?location.pathname.split('/').at(-1):'')
-  }
-  viewLabel()
-  world.draw(state,camera,0,story)
+  const gpu=wantsWebGPU(params,globalThis.isSecureContext,globalThis.navigator?.gpu)
+  world=await openSurface(gpu)
+  labelSurface()
   bind()
   hints()
   el('loading').hidden=true;el('cover').hidden=false

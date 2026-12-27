@@ -110,7 +110,7 @@ export function particles(parent,kind,amount,tint) {
 
 // Directional illumination and a soft projected shadow anchor the feet and props to the curved world.
 export function shadows(renderer,root,sun,bounds) {
-  if(lightweight)return
+  if(lightweight||renderer.economy)return
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
   sun.castShadow=true

@@ -1,3 +1,4 @@
+import {wantsWebGPU} from '../graphics.js'
 import {genURL} from './maker-ink.js'
 import {deckLife} from '../deck-life.js'
 import {flightVisits} from './visits/rhythm.js'
@@ -1062,9 +1063,9 @@ function show(kind){
    para('Software under Apache 2.0. All rights reserved in the story, characters, original artwork and GEN.')
    const links=put(paper,'div','','links')
    if(mode==='sail'||mode==='cover')button(links,'Back to the pier',()=>goHome(false),'textlink')
-   link(links,'Credits',import.meta.env.DEV?'/credits.txt':'../credits.txt')
+   if(!recordings)link(links,'Credits',import.meta.env.DEV?'/credits.txt':'../credits.txt')
    link(links,'Three.js license',import.meta.env.DEV?'/THREE-LICENSE.txt':'../THREE-LICENSE.txt')
-   link(links,'Inter license',import.meta.env.DEV?'/assets/fonts/inter/OFL.txt':'../assets/fonts/inter/OFL.txt')
+   link(links,'Inter license',recordings||import.meta.env.DEV?'/assets/fonts/inter/OFL.txt':'../assets/fonts/inter/OFL.txt')
    $('agent').hidden=false;break
   }
   case 'movie':{
@@ -1085,7 +1086,7 @@ function show(kind){
   case 'pause':{
    title('A little pause')
    const renderer=isPaper?'Illustrated 2D':view.api==='webgpu'?'WebGPU'+(view.vendor?' · '+view.vendor.toUpperCase():''):'WebGL 2'
-   put(paper,'small',renderer,'graphics')
+   put(paper,'small',isPaper?renderer:renderer+' · '+world.width+' × '+world.height+' · '+view.quality,'graphics')
    resume('Continue')
    const nav=row()
    button(nav,'Travel journal',()=>show('map'))
@@ -1516,13 +1517,13 @@ function restoreGL(reason){
 if(!embedded){
  const entry=new URL('../',location.href)
  entry.searchParams.set('pier',params.get('pier')==='jacarandas'?'jacarandas':'1')
- for(const k of ['view','gpu','camera','voz'])if(params.has(k))entry.searchParams.set(k,params.get(k))
+ for(const k of ['view','gpu','camera','voz','quality'])if(params.has(k))entry.searchParams.set(k,params.get(k))
  location.replace(entry.href)
 }else try{
  if(!isPaper){
    try{
       threeStage=await import('./stage.js')
-      const useGPU=params.get('gpu')!=='off'&&params.get('view')!=='webgl'&&!!navigator.gpu&&isSecureContext
+      const useGPU=wantsWebGPU(params,isSecureContext,navigator.gpu)
       try{
          view=await threeStage.startStage(world,useGPU,reason=>queueMicrotask(()=>restoreGL(reason)))
       }catch(error){
