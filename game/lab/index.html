@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transgenia · Lend Me the Wind · Field notes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<header><div><span>TRANSGENIA</span><strong>Lend Me the Wind</strong></div><a href="../">Play the game ↗</a></header>
+<main>
+ <div class="label">Interactive field notes</div>
+ <h1>What makes a move count?</h1>
+ <p class="intro">Change one thing at a time. The first two experiments run the game’s own rules. The last one measures a camera cut.</p>
+ <nav aria-label="Experiments">
+  <button type="button" aria-pressed="true" data-view="kite">01 &nbsp; Kite release</button>
+  <button type="button" aria-pressed="false" data-view="water">02 &nbsp; Water gates</button>
+  <button type="button" aria-pressed="false" data-view="bow">03 &nbsp; Camera handoff</button>
+ </nav>
+ <section id="kite">
+   <div class="board"><canvas width="800" height="460" id="arc" aria-label="Vertical path of a kite towards a paper hoop"></canvas><div id="outcome" aria-live="polite"></div></div>
+   <div class="controls"><h2>Catch the hoop</h2><p>Does a kite deserve a point if it crosses the hoop after the thread snaps?</p>
+    <label>Release tension <output id="forceText"></output><input id="force" type="range" min="0" max="1000" value="745" step="1"></label>
+    <label>Starting offset <output id="dxText"></output><input id="offset" type="range" min="-100" max="100" step="1" value="0"></label>
+    <div class="actions"><button data-try="549">54.9%</button><button data-try="550">55%</button><button data-try="930">93%</button><button data-try="931">93.1%</button></div>
+    <button class="main" id="throw">Replay flight</button><small id="range"></small>
+   </div>
+ </section>
+ <section id="water" hidden>
+   <div class="board"><div class="jars" id="jars"></div><div id="waterStatus" aria-live="polite"></div></div>
+   <div class="controls"><h2>Share nine litres</h2>
+    <p>Pour until a container empties or the next one fills. Aim for three equal portions. Watch the total during a pour.</p>
+    <div id="valves"></div>
+    <div class="actions"><button id="undo">Undo</button><button id="reset">Refill</button></div>
+    <small>One unit of height represents one litre in each container. Each line marks the target level.</small>
+   </div>
+ </section>
+ <section id="bow" hidden>
+   <div class="board"><canvas width="800" height="460" id="camera" aria-label="The bow in two frames, shown at the same scale"></canvas><div id="delta" aria-live="polite"></div></div>
+   <div class="controls"><h2>Keep the bow still</h2><p>Imagine the cut from a guided shot to your first turn at the helm. The ring marks a tolerance of 2% of the screen width.</p>
+    <label>Horizontal shift <output id="xVal"></output><input id="x" type="range" value="12" min="-90" max="90"></label>
+    <label>Vertical shift <output id="yVal"></output><input id="y" type="range" value="-8" min="-90" max="90"></label>
+    <div class="actions"><button id="wide" aria-pressed="true">1280 × 720</button><button id="tall" aria-pressed="false">390 × 844</button></div>
+    <button class="main" id="align">Match both frames</button>
+    <small>Illustrative offsets. This experiment does not change the game or measure the speed of your device.</small>
+   </div>
+ </section>
+ <footer>Built with the simulation in <code>src/viento/</code>. Changes stay in this tab.</footer>
+</main>
+</body>
+</html>

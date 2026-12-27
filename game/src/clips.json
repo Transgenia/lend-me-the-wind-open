@@ -1,0 +1,182 @@
+{
+  "p1": {
+    "text": "My name is Lía. Tomorrow, we leave Tepic.",
+    "duration": 2.885
+  },
+  "p2": {
+    "text": "We packed the cups, the chairs, even the kitchen clock.",
+    "duration": 3.235
+  },
+  "p3": {
+    "text": "But how do you pack the sky above your house?",
+    "duration": 2.405
+  },
+  "p4": {
+    "text": "My little brother Nico folded a corner of my map into a boat.",
+    "duration": 3.89
+  },
+  "p5": {
+    "text": "He lent me the wind. The stars did the rest.",
+    "duration": 3.005
+  },
+  "t1": {
+    "text": "When I reached the rooftops, the wind stopped.",
+    "duration": 2.58
+  },
+  "t2": {
+    "text": "I had to let the rope go slack before I could pull.",
+    "duration": 2.865
+  },
+  "w1": {
+    "text": "In Ventanas, even the lighthouse was asleep.",
+    "duration": 3.12
+  },
+  "w2": {
+    "text": "They weren’t stars. They were the windows of my street. They stayed up for me.",
+    "duration": 4.89
+  },
+  "h1": {
+    "text": "Back home, Nico was rubbing his wrist.",
+    "duration": 2.63
+  },
+  "e1": {
+    "text": "This time, it was his turn to sail.",
+    "duration": 2.385
+  },
+  "e2": {
+    "text": "This time, I was the wind.",
+    "duration": 2.15
+  },
+  "roofIntro": {
+    "text": "The baker was waiting. So was the little mill. I only had one gust.",
+    "duration": 4.735
+  },
+  "mill": {
+    "text": "The mill sang first. Someone would have flour by morning.",
+    "duration": 3.5
+  },
+  "baker": {
+    "text": "His bread cooled, and a stranger took a warm loaf home.",
+    "duration": 3.585
+  },
+  "both": {
+    "text": "I went back. There was wind enough for both.",
+    "duration": 2.58
+  },
+  "missed": {
+    "text": "I opened my hands too soon. The wind found its own way back.",
+    "duration": 4.155
+  },
+  "glass": {
+    "text": "Two mirrors faced the sea. Neither could see the other.",
+    "duration": 3.175
+  },
+  "joined": {
+    "text": "I turned them toward each other. The light crossed the distance.",
+    "duration": 3.61
+  },
+  "millHome": {
+    "text": "On the way home, I could still hear the mill.",
+    "duration": 2.72
+  },
+  "bakerHome": {
+    "text": "On the way home, I could almost smell the bread.",
+    "duration": 2.79
+  },
+  "bothHome": {
+    "text": "Two lights followed me home. I knew who had left them on.",
+    "duration": 3.5
+  },
+  "handsSky": {
+    "text": "All this time, I thought the wind belonged to the sky.",
+    "duration": 3.455
+  },
+  "handsLook": {
+    "text": "I had never looked at his hands.",
+    "duration": 2.155
+  },
+  "haven": {
+    "text": "Across the golden lake, a little pier was waiting. Nico waved back.",
+    "duration": 4.435
+  },
+  "tiles": {
+    "text": "Up here, every roof had a different way of catching the wind.",
+    "duration": 3.61
+  },
+  "bakery": {
+    "text": "The kitchen smelled like Sunday, even on a Tuesday.",
+    "duration": 3.29
+  },
+  "bridge": {
+    "text": "I walked across the windows, one borrowed colour at a time.",
+    "duration": 3.81
+  },
+  "shade": {
+    "text": "A little light was all the shadows needed to play.",
+    "duration": 3.105
+  },
+  "twelve": {
+    "text": "Twelve small wonders. I hadn't packed a single one.",
+    "duration": 3.445
+  },
+  "catPier": {
+    "text": "At the end of the lake, someone was already waiting for him.",
+    "duration": 3.205
+  },
+  "kiteEcho": {
+    "text": "Even my kite had a shadow here.",
+    "duration": 1.855
+  },
+  "breadEcho": {
+    "text": "Someone had set our bread on a windowsill.",
+    "duration": 2.37
+  },
+  "vaneEcho": {
+    "text": "The rooster had sent his colours ahead of me.",
+    "duration": 2.64
+  },
+  "riverLights": {
+    "text": "The river bent wherever a lantern caught the wind.",
+    "duration": 3.13
+  },
+  "firstLight": {
+    "text": "One little turn, and the river answered.",
+    "duration": 2.55
+  },
+  "windHome": {
+    "text": "There was our mountain. I knew the way home.",
+    "duration": 2.725
+  },
+  "paperLight": {
+    "text": "I could see a little pier, just beyond the sun.",
+    "duration": 2.88
+  },
+  "rigIntro": {
+    "text": "On the rooftops, the wind had a weight of its own.",
+    "duration": 3.09
+  },
+  "rigSolved": {
+    "text": "For one breath, the stone and the sky agreed.",
+    "duration": 2.775
+  },
+  "glassIntro": {
+    "text": "One little mirror. Two windows, waiting.",
+    "duration": 2.735
+  },
+  "glassSolved": {
+    "text": "The same light found two ways home.",
+    "duration": 2.12
+  },
+  "skyIntro": {
+    "text": "I knew those six stars. But from where?",
+    "duration": 2.76
+  },
+  "skyBoat": {
+    "text": "There it was. The little boat Nico drew before we left.",
+    "duration": 3.57
+  },
+  "skyAfter": {
+    "text": "Some things come with us, even when we leave them behind.",
+    "duration": 3.57
+  }
+}

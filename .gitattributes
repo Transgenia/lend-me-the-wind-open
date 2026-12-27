@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.glb binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.ico binary
+*.svg text eol=lf
+game/public/THREE-LICENSE.txt -text !eol
+game/public/assets/fonts/inter/OFL.txt -text !eol
+LICENSE -text !eol

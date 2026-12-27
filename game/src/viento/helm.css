@@ -1,0 +1,142 @@
+/* The little boat from Tepic is the compass. */
+body[data-mode=sail] #shade{background:linear-gradient(#07132799 0%,transparent 32%,transparent 60%,#081426d9 100%)}
+#seaPanel,#ports,#lane,#beacon,#castOff{display:none}
+body[data-mode=sail] :is(#seaPanel,#ports,#lane,#beacon,#castOff){display:block}
+#filmTitle{pointer-events:none}
+body[data-mode=sail] #filmTitle{top:max(env(safe-area-inset-top),17px);left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:46vw}
+body[data-mode=sail] #place{margin:1px 0;font-size:clamp(22px,2.26vw,36px)}
+body[data-mode=sail] #timing{font-size:10px}
+body[data-mode=sail] #constellation{visibility:hidden}
+#ports{position:absolute;inset:0;z-index:1;pointer-events:none}
+#ports span{position:absolute;top:16.5%;transform:translate(-50%,-50%);white-space:nowrap;font:600 clamp(13px,1.05vw,18px)/1.2 system-ui,sans-serif;text-shadow:0 1px 6px #071728;padding:5px 12px;color:#ffe8b1;border:1px solid #ffeda954;border-radius:20px;background:#061626ad;letter-spacing:.01em}
+#ports [data-later]{color:#f6f1dcbd;border-style:dashed;background:#1118319e;font-weight:450}
+body.midpoint #ports span.aligned{border-color:#fff4ca}
+body.midpoint #timing{font-size:clamp(10px,.86vw,14px)}
+@media(max-width:740px){
+ body.midpoint #ports span[data-later]{font-size:11px}
+ body.midpoint #ports span:nth-child(3){top:19%}
+ body.midpoint #logbook{font-size:10px}
+}
+#ports span.aligned{background:#ffda8a;color:#132038;text-shadow:none;border-color:#fff3ba;box-shadow:0 0 27px #ffe39a9e}
+#ports span.aligned:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffda8a}
+#lane{width:22px;height:10px;position:absolute;top:69.7%;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #ffda8a;border-radius:50%;box-shadow:0 0 20px #ffbc58}
+#lane:before{content:"";position:absolute;width:5px;height:5px;top:1px;left:7px;transform:rotate(45deg);background:#fff4ba}
+#beacon{width:var(--radius);max-width:28vw;height:clamp(17px,4.5vh,68px);transform:translate(-50%,-50%);border:2px solid #ffc566;border-radius:50%;position:absolute;box-shadow:0 0 15px #ffcb73,inset 0 0 21px #ffb65b;pointer-events:none}
+#beacon:before,#beacon:after{content:"";position:absolute;top:0;width:13px;height:22px;background:linear-gradient(#fd8445,#fff7b4,#fb7141);border-radius:45%;box-shadow:0 0 10px #ffdd8e,0 0 31px #ffc46d}
+#beacon:before{left:0}#beacon:after{right:0}
+#beacon.lit{border-color:#aefff0;box-shadow:0 0 26px #78ecdc,inset 0 0 12px #a4f8e4}
+#beacon.waiting:before,#beacon.waiting:after{background:#fff4cb}
+#seaPanel{text-align:center;position:absolute;bottom:calc(var(--pad) + 8px);left:50%;transform:translateX(-50%);width:46vw;color:#fff3ca;text-shadow:0 1px 6px #071525,0 0 8px #071525}
+#logbook,#pilot,#seaHelp{display:block}
+#logbook{color:var(--gold);font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.135em;text-transform:uppercase}
+#pilot{font:normal clamp(22px,2vw,32px)/1.26 Georgia,serif}
+#seaHelp{font:500 13px/1.5 system-ui,sans-serif}
+#film #castOff{position:absolute;bottom:calc(var(--pad) + 11px);right:var(--edge);min-width:146px;min-height:51px;background:#ffda8a;color:#152039;font:650 16px system-ui,sans-serif}
+#film #castOff:disabled{background:#152039;color:#ffe8baaa}
+body[data-mode=sail] #subtitles{bottom:calc(var(--pad) + 101px);font-size:clamp(16px,1.26vw,22px);max-width:65vw;line-height:1.26;padding:9px 17px}
+#subtitles:empty{display:none}
+#film #tiller button{font-size:21px;padding:0;width:47px;height:49px;min-height:44px}
+#film #tiller{gap:6px}
+#film #tiller button.active,#walk #wing[aria-pressed=true]{background:#004756;color:#fff3bf}
+#walk #wing{grid-column:1/3;font-size:13px;padding:5px 13px;min-height:33px}
+#walk #jetty{position:absolute;left:var(--edge);bottom:calc(var(--pad) + 117px);min-height:36px;padding:6px 16px}
+#panel:has(.sideSurface){width:min(710px,94vw);padding:20px clamp(16px,3vw,34px)}
+#panel:has(.sideSurface)>#paper>h2{display:none}
+#panel:has(.sideSurface) .tag{margin-bottom:7px;display:block}
+#panel:has(.sideSurface) .primary{margin:0 auto}
+#panel small{display:inline-block;margin-top:5px}
+body.soft :is(#world,#reader,#walk,#film){filter:brightness(.86) sepia(.09)}
+#panel .stops .stop[data-poi^=side]{color:#ffbacc}
+#panel .stops .stop[data-poi=bird]{color:#b2f5dd}
+#panel .stops .stop[data-poi=jetty]{border-color:var(--gold)}
+#loading a{pointer-events:auto}
+@media(max-width:960px){
+ #ports span{padding:5px 8px}
+ #film #tiller button{width:40px;height:45px}
+ #film #castOff{min-width:116px;font-size:14px}
+ #seaPanel{max-width:42vw}
+ #seaHelp{font-size:12px}
+ #walk #wing{grid-column:1/3}
+}
+@media(max-width:740px){
+ body[data-mode=sail] #filmTitle{top:74px;max-width:95vw}
+ body[data-mode=sail] #place{font-size:22px}
+ body[data-mode=sail] #timing{display:none}
+ #ports span{font-size:clamp(10px,2.65vw,13px);padding:5px 6px}
+ #ports span:nth-child(even){top:21.5%}
+ #ports span:nth-child(odd){top:17.5%}
+ body[data-sail=cross] #ports span{top:20%}
+ #seaPanel{width:95vw;max-width:95vw;bottom:calc(var(--pad) + 77px)}
+ #pilot{font-size:22px}
+ #seaHelp{display:none}
+ body[data-mode=sail] #subtitles{bottom:calc(var(--pad) + 146px);max-width:92vw;font-size:16px}
+ body[data-mode=sail] #filmActions{bottom:calc(var(--pad) + 12px)}
+ #film #tiller button{width:44px}
+ #film #castOff{min-width:111px;min-height:45px}
+ #notebook{bottom:calc(var(--pad) + 151px)}
+ #walk #jetty{bottom:calc(var(--pad) + 108px)}
+}
+@media(max-width:370px){#film #tiller button{width:39px}#film #castOff{min-width:99px;padding:8px}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ body[data-mode=sail] #filmTitle{top:9px;max-width:45vw}
+ body[data-mode=sail] #place{font-size:19px}
+ body[data-mode=sail] #timing{display:none}
+ #ports span:nth-child(n){top:18%;padding:3px 8px;font-size:12px}
+ #seaPanel{bottom:9px;width:43%;max-width:43%}
+ #pilot{font-size:18px}
+ #seaHelp{display:none}
+ #logbook{font-size:10px}
+ body[data-mode=sail] #subtitles{bottom:62px;max-width:65%;font-size:14px;padding:6px 12px}
+ body[data-mode=sail] #filmActions,#film #castOff{bottom:8px}
+ #film #castOff{min-height:41px}
+ #film #tiller button{min-height:39px;height:39px;width:39px}
+ #notebook{bottom:12px}
+ #walk #jetty{bottom:104px}
+}
+
+
+/* Keep the directions above the third row of actions in portrait, even with large type. */
+@media(max-width:850px) and (max-aspect-ratio:1/1), (max-width:850px) and (min-height:541px){
+ #walk #notebook{bottom:calc(var(--pad) + 165px);max-width:92vw}
+ #walk #jetty{bottom:calc(var(--pad) + 109px);min-width:100px}
+ #walk #stepActions{max-width:43vw}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #walk #notebook{bottom:12px;max-width:min(40vw,calc(100vw - 316px));padding:6px 10px}
+ #walk #jetty{bottom:104px}
+ #walk #stepActions{grid-template-columns:repeat(2,minmax(53px,1fr))}
+ #walk #stepActions button{padding-inline:6px}
+ #walk #stepActions #use{font-size:15px}
+}
+
+#walk #stepAway{font-size:13px;font-weight:600;min-height:35px;padding:6px 14px;color:var(--gold)}
+body.orbiting header,body.orbiting #shade,body.orbiting #walk,body.orbiting #fade{display:none!important}
+#planetCamera{position:fixed;z-index:9;width:100%;bottom:var(--pad);padding:0 12px;pointer-events:none;text-align:center}
+#planetCamera div{display:inline-flex;gap:7px;justify-content:center;align-items:center}
+#planetCamera button{pointer-events:auto;background:#101820d9;min-width:42px;min-height:43px;border:1px solid #ffd8947d;border-radius:28px;padding:8px 17px;font-size:14px}
+#planetCamera button:hover{background:#003c4d;color:#fefeea}
+#planetCamera #backDown{background:var(--gold);color:var(--navy);font-weight:650}
+#planetCamera #zoomIn,#planetCamera #zoomOut{padding:6px;width:42px;font-size:19px}
+#orbitTips,#cameraNote{display:block;margin:8px auto;color:#ffeac4;font-size:14px;line-height:1.4;text-shadow:0 1px 6px #001523,0 1px 8px #06162f}
+#cameraNote:empty{display:none}
+#orbitTips{animation:explain 7s both}
+@keyframes explain{0%,74%{opacity:1}100%{opacity:0}}
+@media(max-width:520px){#planetCamera button{font-size:12px;padding-inline:9px}#planetCamera div{gap:4px}#planetCamera{padding-inline:3px}#orbitTips{font-size:12px}#walk #stepAway{font-size:12px}}
+@media(max-height:530px){#walk #stepAway{font-size:11px;padding:5px 12px;min-height:29px}}
+.controls #perspective{width:59px;min-width:52px;color:#ffdf9b;font-size:14px;letter-spacing:.01em;font-weight:650;border-radius:50px;background:#101820c9}
+body[data-camera="2.5D"] .controls #perspective{background:#ffdc96;color:#101820;border-color:#fff3ce}
+@media(max-width:510px){
+ .controls #perspective{min-width:48px;width:48px;font-size:12px}
+}
+@media(max-width:390px){
+ #brand span{display:none}
+ .controls{gap:5px}
+}
+@media(max-width:850px) and (max-height:540px){
+ body[data-mode=sail] #filmTitle{max-width:38vw}
+}
+body[data-mode=end] #letter{cursor:pointer;transform:translateY(-50%);filter:drop-shadow(0 12px 38px #28102783)}
+body[data-mode=end] #line{font-size:clamp(24px,2.65vw,44px)}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-mode=end] #letter{transform:translate(50%,-49%);right:50%;width:min(88vw,53vh)}
+}

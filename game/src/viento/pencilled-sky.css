@@ -1,0 +1,112 @@
+/* Keep the drawing, pencil and replay control on the same page. */
+#panel:has(.pencil-sky){
+  width:min(684px,94vw);
+  padding:clamp(18px,2.5vw,28px);
+}
+#panel:has(.pencil-sky) h2{
+  margin:6px 0 12px;
+  font-size:clamp(27px,3vw,37px);
+}
+#panel .pencil-sky canvas{
+  margin:0 auto 12px;
+  width:100%;
+  height:auto;
+  max-height:26svh;
+  aspect-ratio:1120 / 368;
+}
+#panel .pencil-sky .sky-memory{
+  color:var(--gold);
+  margin:0;
+  min-height:2.6em;
+  font:italic clamp(17px,1.7vw,20px)/1.3 Georgia,serif;
+}
+#panel .pencil-sky .row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  margin:10px 0;
+}
+#panel .pencil-sky .row button{
+  padding:8px;
+  min-height:45px;
+  text-align:center;
+  line-height:1.25;
+}
+#panel .pencil-sky [aria-pressed=true]{
+  color:var(--navy);
+  background:var(--gold);
+  border-color:var(--gold);
+}
+#panel .pencil-sky .sky-tools{
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+}
+#panel .pencil-sky #resetSky::after{content:none}
+#panel .pencil-sky .sky-tools button:only-child{grid-column:1/-1;justify-self:start;padding-inline:21px}
+#panel .pencil-sky .log{margin:12px 0}
+#panel .pencil-sky .log p{margin:0}
+#panel .pencil-sky small{display:block;margin:4px 0 0;font-size:13px;line-height:1.37}
+#panel .pencil-sky .sky-safety{margin-top:0}
+@media(max-width:558px){
+  #panel .pencil-sky .sky-signs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panel .pencil-sky .row button{padding-inline:6px}
+  #panel .pencil-sky .sky-memory{min-height:3.9em}
+}
+@media(min-width:730px) and (max-height:540px){
+  #panel:has(.pencil-sky){width:min(910px,95vw);padding:15px 24px}
+  #panel:has(.pencil-sky) h2{font-size:26px;margin:3px 0 9px}
+  #panel .pencil-sky{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-content:start}
+  #panel .pencil-sky canvas{grid-row:1;grid-column:1;max-height:31svh;margin:0}
+  #panel .pencil-sky .sky-memory{grid-row:2;grid-column:1;margin-top:7px}
+  #panel .pencil-sky .sky-signs{grid-row:1;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center}
+  #panel .pencil-sky .log{grid-row:2;grid-column:2;margin:7px 0}
+  #panel .pencil-sky .sky-tools{grid-row:3;grid-column:1;margin:5px 0}
+  #panel .pencil-sky .sky-safety{grid-row:3;grid-column:2;align-self:center}
+}
+
+/* A new sheet in the epilogue. This button starts the whole story. */
+body[data-mode=end] #extra .tibo-return{
+  flex:0 0 100%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(148px,14vw,183px);
+  align-items:center;
+  gap:16px;
+  padding:6px 0;
+}
+.tibo-note{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 10px;
+  text-align:left;
+  font:italic clamp(16px,1.28vw,20px)/1.23 Georgia,serif;
+  color:var(--cream);
+}
+.tibo-note canvas{display:block;width:74px;height:auto;transform:rotate(-5deg)}
+.tibo-note span{flex:1 1 145px}
+#extra #resetStory{
+  background:#D1333B;
+  color:#FEFEEA;
+  border:2px solid #FEFEEA;
+  border-radius:38px;
+  min-height:64px;
+  padding:10px 18px;
+  justify-content:center;
+  font:750 clamp(24px,2vw,30px)/1.1 Inter,system-ui,sans-serif;
+  box-shadow:0 4px 0 #101820;
+  touch-action:manipulation;
+}
+#extra #resetStory:hover{box-shadow:0 0 0 3px #D1333B}
+#extra #resetStory:focus-visible{outline:4px solid #FEFEEA;outline-offset:4px;box-shadow:0 0 0 4px #101820}
+#extra #resetStory:active{box-shadow:inset 0 3px 0 #101820}
+@media(max-width:570px),(max-height:540px){
+  body[data-mode=end] #extra .tibo-return{grid-template-columns:minmax(0,1fr) min(41%,150px);gap:12px;padding:4px 1px}
+  .tibo-note{font-size:15px;gap:3px}
+  .tibo-note canvas{width:62px}
+  #extra #resetStory{min-height:57px;padding-inline:8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  body[data-mode=end] #extra{margin-top:6px;row-gap:3px}
+  body[data-mode=end] #actions{margin-top:6px}
+  body[data-mode=end] #intro{margin-top:5px}
+  body[data-mode=end] #line:not(:empty){font-size:20px}
+}

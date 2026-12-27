@@ -1,0 +1,46 @@
+#voyage{position:fixed;inset:0;display:block;width:100%;height:100%;border:0;background:#071429;z-index:160}
+#voyage[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+#transfer[hidden]{display:none!important}
+body.at-sea>:not(#voyage){display:none!important}
+#transfer{position:fixed;inset:0;z-index:165;pointer-events:all;display:grid;place-items:center;background:#061528b8;color:#fff2d3;font:italic 24px Georgia,serif}
+#pier{display:inline-block;min-height:32px;padding:0;background:transparent;border:0;box-shadow:none;font:600 14px/1.4 system-ui;text-decoration:underline;text-underline-offset:5px;color:#ffdf9e}
+#embark{position:relative;z-index:6;pointer-events:auto;display:inline-block;min-height:42px;padding:8px 18px;border-radius:35px;background:#101820dc;border:1px solid #ffda8a;color:#fff0bf;font:650 15px/1.3 system-ui;text-transform:none;letter-spacing:normal}
+#embark:hover,#embark:focus-visible{background:#ffda8a;color:#152039}
+#pier:hover,#pier:focus-visible{color:#fff}
+#hud.finished #again{display:none}
+#epilogue .tag{display:block;margin:0 0 6px}
+#epilogue .tag small{font-size:12px;display:block;letter-spacing:.08em;color:#ffedbf;margin:9px 0}
+@media(max-height:520px){#epilogue .tag small{display:none}#embark{min-height:34px;font-size:13px;padding:6px 12px}#pier{font-size:12px}}
+
+#copyMap pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#copyMap .tg-copia{padding:14px}
+#copyMap button{color:#fefeea}
+
+/* On a tall screen the five distant landmarks sit above the lettering. */
+@media(max-width:720px) and (min-height:531px){
+ #cover{background:linear-gradient(180deg,#0312261c 0%,#03122648 9%,#031226a8 20%,#04162b6e 58%,#0312260d 74%,#0312266b)}
+ #cover .noticeLinks{column-gap:13px;row-gap:3px}
+ #cover .noticeLinks button{line-height:1.42;text-shadow:0 1px 4px #071528}
+}
+#cover #openingView{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(18px,3vw);z-index:6;pointer-events:auto;min-height:43px;min-width:63px;font:600 14px/1 system-ui;border-radius:32px;border:1px solid #ffe8ae89;color:#ffdf9b;background:#101820d9;cursor:pointer}
+#cover #openingView:hover,#cover #openingView:focus-visible{color:#101820;background:#ffdc96}
+
+/* The first playable stretch of courtyard shares the map's two body controls. */
+#patioKeys{white-space:nowrap}
+#patioKeys kbd+*{margin-inline-start:.48em}
+#patioPad{position:absolute;right:0;bottom:72px;gap:6px}
+#hud.lefty #patioPad{left:0;right:auto}
+#patioPad button{border-radius:32px;font-size:13px;padding-inline:13px;min-width:61px;min-height:44px;height:44px}
+@media (min-width:721px) and (max-width:880px){
+ .help:has(#patioKeys:not([hidden])){gap:13px;font-size:13px}
+}
+@media (max-width:720px){
+ .help:has(#patioKeys:not([hidden])){flex-wrap:wrap;justify-content:center;row-gap:13px}
+}
+@media (max-height:490px){
+ #patioPad{bottom:59px}
+ #patioPad button{font-size:12px;padding-inline:10px}
+}
+@media (max-width:370px){
+ #patioPad button{padding-inline:10px}
+}

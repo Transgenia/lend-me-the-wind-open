@@ -1,0 +1,21 @@
+{
+  "name": "transgenia-lend-me-the-wind",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0-alpha.1",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node tools/build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

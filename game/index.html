@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a182c">
+<title>Lend Me the Wind · A short browser game from Tepic, Mexico</title>
+<meta name="description" content="Help Lía and Nico pack the sky above their house in Tepic, Mexico. A short story game in 3D or illustrated 2D. Play in your browser, no account needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23fadb90' d='M3 21l13 19h16l13-19-21 6zM12 21l12-16v20zm14-16v20l10-4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/story.css">
+<link rel="stylesheet" href="./src/lanes.css">
+<link rel="stylesheet" href="./src/departure.css">
+<link rel="stylesheet" href="./src/discover.css">
+<link rel="stylesheet" href="./src/continuity.css">
+</head>
+<body>
+<div id="transfer" hidden role="status">Unfolding the sky…</div>
+<canvas aria-label="The courtyard in Tepic. Walk right to the paper boat. Hold space and use right to turn the bow, then release." tabindex="0"></canvas>
+<div id="loading" role="status"><i>✦</i><span>Lighting the windows…</span></div>
+<section id="cover" hidden aria-label="Opening">
+  <button id="openingView" type="button" aria-keyshortcuts="V" hidden>2.5D</button>
+  <div class="book">
+    <div class="emblem"><svg viewBox="0 0 100 65" width="80" aria-hidden="true"><path d="M3 31 30 58H70L97 31 50 43Z M25 33 50 2V39Z" fill="#ffedbe"/><path d="M50 2V39L77 32ZM50 43 30 58H70Z" fill="#ec9a54"/></svg></div>
+    <span class="tag">A story from Tepic, Mexico</span>
+    <h1>Lend Me<br><em>the Wind</em></h1>
+    <p>One last night before we move.<br>One sky I want to keep.</p>
+    <button id="begin">Set up &amp; play <span>→</span></button>
+    <small>English captions · Sound and motion controls</small>
+    <div class="storyLinks">
+      <button id="pier" type="button">Start at the pier</button>
+      <a id="edition" href="?view=paper">Play the illustrated edition</a>
+
+    </div>
+    <div class="noticeLinks">
+      <button type="button" id="privacyLink" aria-haspopup="dialog" aria-controls="privacy">Privacy / <span lang="es">Privacidad</span></button>
+      <button type="button" id="rightsLink" aria-haspopup="dialog" aria-controls="rights">Moral rights / <span lang="es">Derechos morales</span></button>
+    </div>
+  </div>
+</section>
+<dialog class="notice" id="privacy" aria-labelledby="privacyLink">
+  <form method="dialog">
+    <button type="button" lang="en" aria-pressed="true">English</button>
+    <button type="button" lang="es" aria-pressed="false">Español</button>
+    <button>Close / <span lang="es">Cerrar</span></button>
+  </form>
+  <article lang="en" tabindex="0" aria-labelledby="privacyEN">
+    <h2 id="privacyEN">Game privacy notice</h2>
+    <p>This build runs in your browser without an account. The game keeps your journey in the current tab. Closing it ends the session.</p>
+    <p>The game does not request microphone access or send analytics in this edition. Postcards and photographs stay on your device. If you play on a hosted copy, its operator may keep access logs.</p>
+  </article>
+  <article lang="es" tabindex="0" aria-labelledby="privacyES" hidden>
+    <h2 id="privacyES">Aviso de privacidad del juego</h2>
+    <p>Esta edición se ejecuta en tu navegador sin cuenta. La partida termina al cerrar la pestaña.</p>
+    <p>Esta edición del juego no solicita el micrófono ni envía estadísticas. Las postales y las fotos se guardan en tu dispositivo. Si juegas en un sitio web, su operador puede mantener registros de acceso.</p>
+  </article>
+</dialog>
+<dialog class="notice" id="rights" aria-labelledby="rightsLink">
+  <form method="dialog">
+    <button type="button" lang="en" aria-pressed="true">English</button>
+    <button type="button" lang="es" aria-pressed="false">Español</button>
+    <button>Close / <span lang="es">Cerrar</span></button>
+  </form>
+  <article lang="en" tabindex="0" aria-labelledby="rightsEN">
+    <h2 id="rightsEN">Moral rights</h2>
+    <p>A sister puts wind in a paper boat’s sails. The stars invite a child to join them. These images from <cite lang="es">¡Buen viaje!</cite> and <cite lang="es">Vente con nosotros</cite>, two poems collected in Amado Nervo’s <cite lang="es">Obras completas</cite>, inspired this game.</p>
+    <p>We acknowledge Nervo’s authorship and respect the integrity of both poems. Lía and Nico’s story and dialogue were written for this game.</p>
+    <p><cite>Lend Me the Wind</cite> was created by Efraín Carreón Ortiz for Transgenia.</p>
+
+    <p>Software under Apache 2.0. All rights reserved in the story, characters, original artwork and GEN.</p>
+    <p>The 3D edition uses Three.js under the MIT License.</p>
+    <small>December 2026</small>
+  </article>
+  <article lang="es" tabindex="0" aria-labelledby="rightsES" hidden>
+    <h2 id="rightsES">Derechos morales</h2>
+    <p>Una hermana le presta viento a un barquito de papel. Los astros invitan a un niño a acompañarlos. Esas imágenes de <cite>¡Buen viaje!</cite> y <cite>Vente con nosotros</cite>, dos poemas recogidos en las <cite>Obras completas</cite> de Amado Nervo, inspiraron el juego.</p>
+    <p>Reconocemos la autoría de Nervo y respetamos la integridad de ambos poemas. La historia de Lía y Nico y sus diálogos se escribieron para este juego.</p>
+    <p>Efraín Carreón Ortiz creó <cite lang="en">Lend Me the Wind</cite> para Transgenia.</p>
+
+    <p>Código bajo Apache 2.0. Todos los derechos reservados sobre la historia, los personajes, el arte original y GEN.</p>
+    <p>La edición 3D utiliza Three.js bajo la licencia MIT.</p>
+    <small>Diciembre de 2026</small>
+  </article>
+</dialog>
+<div id="iris" aria-hidden="true"></div>
+<section id="cinema" hidden><span class="tag" id="place">Tepic, Nayarit</span><button id="skip">Skip intro ›</button></section>
+<section id="arrivalScene" hidden aria-label="Chapter introduction">
+  <div class="chapter-card"><span id="chapterNo"></span><h2 id="chapterName"></h2></div>
+  <button id="skipContext">Skip scene ›</button>
+</section>
+<p id="caption" lang="en" aria-live="polite" hidden></p>
+<main id="hud" hidden>
+  <div class="brand">
+    <svg viewBox="0 0 54 50" width="46" aria-hidden="true"><path fill="#fff3d2" d="M2 23l16 17h18l16-17-25 7zM12 23L27 7v21z"/><path fill="#ffb96b" d="M27 7v21l14-5zM27 30l-9 10h18z"/><path fill="none" stroke="currentColor" d="M11 45q4-3 8 0t8 0 8 0 8 0"/></svg>
+    <div><span id="chapter">The courtyard · Tepic</span><h1>Lend Me the Wind</h1></div>
+  </div>
+  <nav aria-label="Game controls">
+    <button id="streetMap" type="button" hidden title="Return to the planet (B)">Map</button>
+    <button id="view" aria-label="2.5D view. Switch to 3D (V)" title="2.5D view · V for 3D" aria-pressed="false">2.5D</button>
+    <button id="mute" aria-label="Mute (M)" title="Mute · M" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="silent" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+    <button id="pause" aria-label="Pause (Escape)" title="Pause · Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+  </nav>
+  <section id="hint" role="status" aria-atomic="true">
+    <span id="objective">Sail to the rooftops</span>
+    <strong id="action">Walk right to the paper boat.</strong>
+    <span id="instruction"></span><div id="progress" hidden></div><div id="journal" hidden><span id="west"></span><span id="east"></span></div>
+  </section>
+  <section id="course" hidden aria-label="Lantern crossing">
+    <div class="route-head"><b id="sailingTo"></b><span id="beads" aria-hidden="true"></span></div>
+    <div id="helm" aria-hidden="true"><i></i><span id="needle">◆</span></div>
+    <strong id="steerCue" role="status"></strong>
+  </section>
+  <div id="echoNotice" hidden role="status"></div>
+  <button id="inspect" hidden></button>
+  <section id="experiment" hidden aria-label="Discovery">
+    <div id="starStops" hidden role="group" aria-label="Memories in the folds of the boat"></div>
+    <div class="brief">
+      <span id="where"></span>
+      <h2 id="purpose"></h2>
+      <span id="clue" role="status"></span>
+      <div id="resonance" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="benchControls">
+      <section class="adjust" aria-label="Direction">
+        <button type="button" class="operator" data-tool="left" aria-label="Turn left">←</button>
+        <span><b id="what">Sail</b><output id="angleRead"></output></span>
+        <button type="button" class="operator" data-tool="right" aria-label="Turn right">→</button>
+      </section>
+      <section class="adjust" id="windAdjust" aria-label="Wind">
+        <button type="button" class="operator" data-tool="down" aria-label="Less wind">↓</button>
+        <span><b>Wind</b><output id="airRead"></output></span>
+        <button type="button" class="operator" data-tool="up" aria-label="More wind">↑</button>
+      </section>
+      <button id="ballast" aria-label="Change the weight"><b>Weight</b><span id="massRead"></span><small>Space</small></button>
+    </div>
+  </section>
+  <button id="door" hidden></button>
+  <button id="leave" hidden>↩ Street</button>
+  <div id="finds" hidden aria-live="polite"></div>
+  <div id="guide" hidden aria-hidden="true"><span id="targetName">Paper boat</span><i></i></div>
+  <p id="dialogue" role="status" aria-atomic="true" hidden><b id="speaker"></b><span id="line"></span></p>
+  <button id="again" hidden>Play again</button>
+  <div id="epilogue" hidden><span class="tag"><button id="embark" type="button">Our windows →</button></span><h2>This time,<br>I was the wind.</h2><p id="memory">For everyone who stayed on the shore.</p><p id="souvenirs"></p><p id="sign"></p><small>An original story inspired by two poems collected in Amado Nervo’s works.</small></div>
+  <div class="desktop help"><span><kbd>←</kbd><kbd>→</kbd> <span id="moveLabel">Walk</span></span><span id="gripHelp"><kbd>Space</kbd> <span id="gripLabel">Interact</span></span><span id="patioKeys" hidden><kbd>Shift</kbd> Jump <kbd>Z</kbd> Crouch</span><span id="depthHelp" hidden><kbd>↑</kbd><kbd>↓</kbd> Explore</span><span id="orbitHelp"><kbd>V</kbd> View</span><span><kbd>H</kbd> Hide</span></div>
+  <div class="touch"><div id="pad"><button data-input="up" aria-label="Walk into the scene" hidden>↑</button><button data-input="down" aria-label="Walk towards the street" hidden>↓</button><button data-input="left" aria-label="Move or turn left">←</button><button data-input="right" aria-label="Move or turn right">→</button></div>
+    <div id="patioPad" role="group" aria-label="Courtyard movements" hidden>
+      <button type="button" data-input="jump" aria-label="Jump" aria-keyshortcuts="Shift">Jump</button>
+      <button type="button" data-input="duck" aria-label="Hold to crouch" aria-keyshortcuts="Z">Crouch</button>
+    </div>
+    <button data-input="grip" aria-label="Hold the paper boat"><svg viewBox="0 0 24 24"><path d="M6.5 12V6a1.4 1.4 0 0 1 2.8 0v5-7a1.4 1.4 0 0 1 2.8 0v7-6a1.4 1.4 0 0 1 2.8 0v7-5a1.4 1.4 0 0 1 2.8 0v8c0 9-10 8-12 4l-3-6q.6-2.7 3.8 0z"/></svg><span id="handLabel">Hold</span></button></div>
+</main>
+<dialog id="setup" aria-labelledby="beforeTitle"><form method="dialog">
+  <span class="tag">Tepic &nbsp; ✦ &nbsp; Before we sail</span>
+  <h2 id="beforeTitle">Make the journey yours</h2>
+  <p>Start with these settings or change them now. You can always adjust them in Pause.</p>
+  <section id="preferences" aria-label="Player preferences">
+    <label><input type="checkbox" id="lefty"><span>Which hand?<small>Action button &amp; hints</small></span><b data-off="Right" data-on="Left"></b></label>
+    <label><input type="checkbox" id="toggle"><span>How do you hold?<small>Tap once or keep pressing</small></span><b data-off="Hold" data-on="Tap"></b></label>
+    <label><input type="checkbox" id="soft"><span>Bright light<small>Dim whites &amp; warm the scene</small></span><b data-off="Natural" data-on="Soft"></b></label>
+    <label><input type="checkbox" id="steady"><span>Camera motion<small>Gentler pans &amp; fewer pulses</small></span><b data-off="Full" data-on="Reduced"></b></label>
+    <label><input type="checkbox" id="calm"><span>Sailing<small>Steer to the lanterns or drift</small></span><b data-off="Adventure" data-on="Calm"></b></label>
+    <label><input type="checkbox" id="quiet"><span>Sound<small>Effects and ambience · Captions always on</small></span><b data-off="On" data-on="Muted"></b></label>
+  </section>
+  <div class="before-actions"><button type="submit" value="go" id="startStory" autofocus>Begin the story &nbsp; →</button><button type="submit" value="back" id="backCover">Back</button></div>
+</form></dialog>
+<dialog id="menu"><form method="dialog">
+  <span class="tag">Lend Me the Wind</span>
+  <button id="resume" value="resume" autofocus>Resume</button>
+  <h2>Still waters</h2>
+  <p>Walk with the arrows. Use Space or the hand when you’re close enough. Let the wind, the fabric and the lights guide you.</p>
+  <p id="orbitTips">In the courtyard, Shift jumps and holding Z crouches. In 3D, drag the sky or hold X and use the arrows to look around. H hides the guides.</p>
+  <p>Look for the side paths at the mill, the bakery and both mirrors. Walk in with ↑ or tap the doorway. Use the four arrows to explore and B to return.</p>
+  <p>Use Space or the hand near an object. Look for the wind lift on the rooftops and the observatory on the glass bridge. Both are optional. B takes you back.</p>
+  <details id="bookmarks"><summary>Little wonders · 0 / 12</summary><div></div></details>
+  <div id="constellation"></div>
+  <small id="credit">Transgenia · Efraín Carreón Ortiz<br>An adventure from Tepic, Mexico</small>
+  <div id="pausePreferences"></div>
+  <button id="restart" value="restart">Restart</button><button id="replay" value="replay">Replay story</button>
+</form></dialog>
+<script type="module" src="./src/main.js"></script>
+</body></html>

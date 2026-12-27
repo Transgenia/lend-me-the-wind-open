@@ -1,0 +1,59 @@
+.side-game{
+  --side-ink:#281f37;--side-navy:#142e49;--side-cream:#fff4cb;--side-gold:#ffc765;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:780px;margin:0 auto;padding:2px 3px 5px;
+  color:var(--side-cream);font-family:Inter,system-ui,sans-serif
+}
+.side-game .side-title{
+  margin:1px 0 0;color:var(--side-cream);font:italic 29px/1.04 Georgia,serif;text-align:center;
+  text-shadow:0 2px 12px #ffca7e38
+}
+.side-game .side-description{
+  max-width:58ch;margin:0 auto 3px;color:#f7e6ca;font-size:14px;line-height:1.42;text-align:center
+}
+.side-game .side-canvas{
+  display:block;width:min(100%,720px);height:clamp(225px,36vh,310px);margin:0 auto;
+  border:1px solid #ffdc9a9c;border-radius:15px;background:#101c35;
+  box-shadow:0 10px 27px #07122699,inset 0 0 0 1px #fff7d41a;
+  touch-action:none;cursor:crosshair
+}
+.side-game .side-canvas:focus-visible{outline:3px solid var(--side-gold);outline-offset:3px}
+.side-game .side-status{
+  min-height:21px;margin:0 auto;color:#ffe7a8;font:650 13px/1.45 system-ui,sans-serif;text-align:center
+}
+.side-game .side-keys{
+  margin:0 auto;color:#d8cfb8;font:500 11px/1.35 system-ui,sans-serif;text-align:center;
+  text-wrap:balance
+}
+.side-game .side-controls{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:0 auto;max-width:590px
+}
+.side-game .side-control,.side-game .side-replay{
+  min-width:68px;min-height:41px;padding:8px 13px;border:1px solid #ffd7897c;border-radius:24px;
+  background:linear-gradient(135deg,#183b52,#102641);color:#fff1ce;font:700 12px/1 system-ui,sans-serif;
+  box-shadow:0 4px 13px #08132875;touch-action:manipulation
+}
+.side-game .side-control[data-action="tap"]{
+  min-width:112px;border-color:#ffe6a7;background:linear-gradient(140deg,#ffd986,#e38e46);
+  color:#38243a;box-shadow:0 4px 15px #f6bb5d40
+}
+.side-game .side-replay{
+  background:linear-gradient(140deg,#284d62,#183348);border-style:dashed
+}
+.side-game .side-control:hover,.side-game .side-control:focus-visible,.side-game .side-replay:hover,.side-game .side-replay:focus-visible{
+  border-color:#fff4c7;background:linear-gradient(135deg,#32718a,#1d4b63);outline:2px solid #ffe08a;outline-offset:2px
+}
+.side-game .side-control[data-action="tap"]:hover,.side-game .side-control[data-action="tap"]:focus-visible{
+  background:linear-gradient(140deg,#fff0bb,#edaa56);color:#2a2139
+}
+.side-game .side-control:active,.side-game .side-replay:active{transform:translateY(1px);filter:brightness(1.13)}
+@media(max-width:570px){
+  .side-game{gap:6px;padding-inline:1px}
+  .side-game .side-title{font-size:25px}
+  .side-game .side-description{font-size:13px;padding-inline:5px}
+  .side-game .side-canvas{height:clamp(215px,30vh,270px);border-radius:12px}
+  .side-game .side-keys{font-size:10px}
+  .side-game .side-controls{gap:6px}
+  .side-game .side-control,.side-game .side-replay{min-width:61px;min-height:42px;padding:8px 10px}
+  .side-game .side-control[data-action="tap"]{min-width:105px}
+}
+@media(prefers-reduced-motion:reduce){.side-game .side-control:active,.side-game .side-replay:active{transform:none}}

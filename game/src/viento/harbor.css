@@ -1,0 +1,147 @@
+/* Life on the two original planets. Keep the interaction in the walk view. */
+#changeLead{
+ appearance:none;display:inline-flex;justify-content:flex-start;align-items:center;gap:6px;
+ border:1px solid #ffe1a04a;background:#101820ab;color:#ffdfa3;font:inherit;
+ cursor:pointer;border-radius:16px;min-height:32px;padding:6px 11px;pointer-events:auto;
+}
+#changeLead:disabled{border:0;cursor:default;background:transparent;padding-left:0}
+#changeLead:focus-visible,#changeLead:hover:not(:disabled){outline:2px solid #ffdd93;outline-offset:2px}
+#stepActions #duck{grid-column:auto}
+#stepActions #use{grid-column:1/-1}
+#stepActions #duck[aria-pressed=true]{background:#136271}
+#stepActions #wing{grid-column:1/-1}
+@media(min-width:790px){
+ #walk #stepActions{grid-template-columns:repeat(3,minmax(64px,auto))}
+ #walk #stepActions #wing{grid-column:2/4}
+ #walk #stepActions #wing:not([hidden])+#lens{grid-column:1;grid-row:2}
+}
+#workPrompt{
+ position:absolute;left:50%;top:clamp(72px,15vh,135px);transform:translateX(-50%);
+ padding:13px 23px;background:linear-gradient(135deg,#102031ec,#132437de);
+ text-align:center;width:max-content;max-width:44vw;border:1px solid #ffd48980;
+ box-shadow:0 8px 28px #07192d3d;border-radius:18px;color:var(--cream);
+}
+#workName{font:500 clamp(21px,1.84vw,30px)/1.2 Georgia,serif;color:var(--gold)}
+#workHelp{font-size:14px;font-weight:620}
+.workTrack{width:100%;height:7px;background:#fefeea29;border-radius:8px;position:relative;overflow:hidden;margin:10px 0 8px}
+.workTrack i{display:block;height:100%;background:linear-gradient(90deg,#f09b4c,#ffda8a);border-radius:9px}
+.working #walk :is(#lens,#wing,#leap,#north,#south,#notebook,#changeLead,#stepAway,#radar,#spots,#guidePin){visibility:hidden;pointer-events:none}
+.working #walk #dpad{grid-template-columns:repeat(2,53px);grid-template-rows:51px}
+.working #walk #dpad #west{grid-area:1 / 1}.working #walk #dpad #east{grid-area:1 / 2}
+.working #walk #stepActions{grid-template-columns:153px;grid-template-rows:51px}
+.working #walk #stepActions #use{grid-area:1 / 1}
+.working #walk #howWalk{white-space:normal;text-align:center;max-width:48vw}
+#walk:has([data-dir=left]) #west,#walk:has([data-dir=right]) #east{color:#102031;background:var(--gold)}
+#panel:has(.needlework){width:min(580px,93vw)}
+#panel .stitch-keys{gap:7px;flex-wrap:nowrap}
+#panel .stitch-keys button{min-height:44px;text-align:center;min-width:46px}
+#panel .stitch-keys button.primary{flex:1}
+#panel .needlework{max-height:33vh}
+body[data-invite=ready] #skip{background:var(--gold);color:#101820;min-height:49px}
+body[data-mode=boarding] #filmTitle,body[data-mode=invite] #filmTitle{max-width:50vw}
+#panel .stop:focus-visible,#panel button:focus-visible,#actions button:focus-visible,#extra button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 16px #ffcb5a77}
+#panel .stop:focus-visible{background:#165462}
+#film #skip{max-width:92vw}
+body[data-mode=moving] #letter{position:absolute;left:50%;right:auto;top:46%;width:min(92vw,92vh);transform:translate(-50%,-50%)}
+body[data-mode=moving] #filmTitle{top:13%;left:50%;transform:translateX(-50%);text-align:center}
+body[data-mode=moving] #place{font-size:23px}
+body[data-mode=moving] #shade{background:#0a1831f7}
+body[data-mode=moving] #constellation{visibility:hidden}
+#film #timing{letter-spacing:.119em}
+@media(max-width:790px){
+ #workPrompt{top:auto;bottom:calc(var(--pad) + 72px);max-width:92vw}
+ #workHelp{font-size:13px}
+ .working #walk #howWalk{display:none}
+ #changeLead{padding:3px 5px;max-width:100%;white-space:normal}
+ #walk #stepActions{grid-template-columns:repeat(2,minmax(58px,1fr));max-width:45vw;gap:4px}
+ #walk #stepActions #duck{grid-column:1/-1;min-height:32px;padding:5px}
+ #walk #stepActions #wing{min-height:32px}
+ #walk #notebook{bottom:calc(var(--pad) + 195px)}
+ #walk #jetty{bottom:calc(var(--pad) + 121px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #walk #notebook{bottom:calc(var(--pad) + 45px);width:40vw;max-width:40vw}
+ #walk #howWalk{display:none}
+ #walk #stepActions{grid-template-columns:repeat(3,67px)}
+ #walk #stepActions #duck{grid-column:auto}
+ #workPrompt{top:16px;bottom:auto;padding:6px 12px;max-width:36vw}
+ #workHelp{font-size:12px}
+ #workName{font-size:17px}
+ #walk #jetty{bottom:calc(var(--pad) + 93px)}
+ .working #walk #stepActions{grid-template-columns:minmax(126px,150px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.crossfade #world{animation:rise-in .62s ease-out both}
+ body.crossfade #walk{animation:rise-in .66s .1s ease-out both}
+ @keyframes rise-in{from{opacity:.12}to{opacity:1}}
+}
+
+/* A single instruction over the playfield. Touch and keyboard use the same
+   motion state, and the back button stays reachable throughout the attempt. */
+body[data-trial][data-mode=roam] #walk :is(#lens,#wing,#jetty,#stepAway,#dpad,#spots){display:none}
+body[data-trial][data-mode=roam] #stepActions{display:grid;grid-template-columns:repeat(2,minmax(65px,1fr))}
+body[data-trial][data-mode=roam] #walk #stepActions #duck{grid-area:1/2;min-height:44px}
+body[data-trial][data-mode=roam] #walk #stepActions #leap{grid-area:1/1;min-height:44px}
+body[data-trial][data-mode=roam] #walk #stepActions #use{grid-column:1/-1}
+body[data-trial][data-mode=roam] #notebook{background:#102436ec;border:1px solid #ffe08d8a}
+body[data-trial="jump"][data-reach=ready] #walk #leap,
+body[data-trial="duck"][data-reach=ready] #walk #duck,
+body[data-reach=ready] #film #deckMotion{background:#ffdd93;color:#101820;box-shadow:0 0 18px #ffcd656b}
+#film #deckMotion{pointer-events:auto;position:absolute;right:var(--edge);bottom:calc(var(--pad) + 71px);min-height:48px;min-width:146px;font-size:16px;background:#102837eb;color:var(--gold);border:1px solid #ffdd93}
+#film #deckMotion[hidden]{display:none}
+body[data-trial][data-mode=sail] #castOff{background:#101820c9;color:#fff3c9;border:1px solid #ffe6908c}
+@media(max-width:740px){
+ body[data-trial][data-mode=sail] #film #deckMotion{right:var(--edge);top:calc(31svh + 50px);min-width:109px;bottom:auto;font-size:14px}
+ body[data-trial][data-mode=roam] #stepActions{grid-template-columns:repeat(2,minmax(64px,1fr));max-width:184px}
+ body[data-trial][data-mode=roam] #notebook{width:max-content;max-width:87vw;white-space:normal;text-align:center}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body[data-trial][data-mode=sail] #film #deckMotion{min-height:42px;top:auto;bottom:calc(var(--pad) + 58px);min-width:108px}
+ body[data-trial][data-mode=roam] #walk #notebook{max-width:54vw;bottom:calc(var(--pad) + 22px)}
+}
+
+#instruments{position:absolute;pointer-events:auto;left:var(--edge);bottom:calc(var(--pad) + 15px)}
+#instruments button{min-height:46px;font-size:14px;padding:8px 14px;gap:9px}
+#instruments kbd{border-color:#ffda9470}
+#instruments button:disabled{opacity:.58}
+@media(max-width:835px){
+ #instruments{left:var(--edge);top:calc(var(--pad) + 141px);bottom:auto}
+ #instruments button{min-height:42px;padding:7px 13px}
+ #instruments kbd{display:none}
+}
+@media(max-width:540px){
+ #instruments{top:calc(var(--pad) + 183px)}
+ #gauge .meter{gap:4px;padding:6px 8px;font-size:12px}
+}
+@media(max-height:510px){
+ #instruments{top:auto;bottom:calc(var(--pad) + 9px)}
+ #instruments button{padding:7px 9px}
+}
+
+
+#wash{pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at 46% 67%,#fff7d2,#f8cd93 58%,#a87067);z-index:1}
+body[data-moons] #filmTitle{max-width:min(80vw,680px)}
+
+
+body:is([data-mode=boarding],[data-mode=invite],[data-mode=departure]) #shade{background:linear-gradient(180deg,#0713247a,transparent 23%,transparent 71%,#07132482)}
+body:is([data-mode=boarding],[data-mode=invite]) #filmTitle{filter:drop-shadow(0 1px 6px #0b132e)}
+#instruments button{color:var(--cream);background:#0b182ce8;border:1px solid #ffffee71;border-radius:40px;display:flex;align-items:center;font-weight:600}
+#instruments button:hover:not(:disabled){background:var(--gold);color:var(--navy)}
+
+
+/* The 3D cast inhabits #world. The former card remains the keyboard and
+   pointer target for the hand-drawn arrow and the two answering windows. */
+body:not([data-edition=paper]) #letter{background:transparent;filter:none;transform:translateY(-50%);border-radius:18px}
+body:not([data-edition=paper]):is([data-mode=bridge],[data-mode=bench],[data-mode=promise],[data-mode=end]) #shade{
+ background:linear-gradient(90deg,#071328f7,#09142bdf 24%,#101b3492 39%,transparent 56%),linear-gradient(180deg,#0a172d40,transparent 28%);
+ backdrop-filter:none
+}
+body:not([data-edition=paper])[data-mode=moving] #shade{background:linear-gradient(180deg,#08132b9c,transparent 34%,transparent 71%,#07142aae)}
+body:not([data-edition=paper])[data-mode=moving] #filmTitle{top:7%;filter:drop-shadow(0 2px 5px #061028)}
+body:not([data-edition=paper])[data-mode=moving] #letter{pointer-events:none}
+@media(max-aspect-ratio:94/100){
+ body:not([data-edition=paper]) #letter{transform:translate(50%,-49%);width:89vw;right:50%;top:29%}
+ body:not([data-edition=paper]):is([data-mode=bridge],[data-mode=bench],[data-mode=promise],[data-mode=end]) #shade{
+  background:linear-gradient(180deg,#0717281f,transparent 24%,#07142b23 38%,#071328de 51%,#071328 95%)
+ }
+}

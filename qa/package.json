@@ -1,0 +1,11 @@
+{
+  "name": "transgenia-wind-qa",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "scripts": {
+    "test": "node player.mjs && node lab.mjs"
+  }
+}

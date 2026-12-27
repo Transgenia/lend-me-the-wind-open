@@ -1,0 +1,24 @@
+Transgenia | Lend Me the Wind
+
+Original story and creative direction by Efraín Carreón Ortiz, Transgenia.
+Inspired by the imagery of ¡Buen viaje! and Vente con nosotros by Amado Nervo.
+Created with AI assistance, including OpenAI models and Codex.
+Blender was used for 3D assets. The valley is an artistic interpretation.
+
+The standalone player uses English captions and original ambient audio.
+The hosted film and voice performances are separate from this distribution.
+
+This player contains Three.js, copyright 2010-2026 Three.js authors.
+The MIT licence is included in THREE-LICENSE.txt next to this file.
+
+Inter, copyright 2016 The Inter Project Authors.
+The SIL Open Font License is included in assets/fonts/inter/OFL.txt.
+
+Original software is licensed under the Apache License, Version 2.0.
+All rights reserved in the story, characters, original artwork and GEN.
+These reservations also apply to content embedded in the program.
+Transgenia and GEN branding and marks remain reserved.
+The static build includes LICENSE.txt and NOTICE.txt. Source notices
+https://github.com/Transgenia/lend-me-the-wind-open/blob/main/NOTICE.md
+A name or logo does not imply endorsement.
+Original game https://transgenia.org/lend-me-the-wind/

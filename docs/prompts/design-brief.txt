@@ -1,0 +1,9 @@
+Adapted from several Spanish design and development prompts for Lend Me the Wind. This is a condensed brief for a new build.
+
+Build an English-language 3D adventure for the browser. Tomorrow Lía and Nico are moving away from Tepic, Mexico. Tonight she wants to pack the sky. He folds a corner of their street map into a paper boat.
+
+Start in a courtyard. Give the player a way to read the wind before touching the boat. Let one gust carry the petals, ripple the water, fill the sail and bend the wake. If the bow points across the current, let the boat drift back for another try. Preserve the player’s grip and the direction of the bow when the camera changes.
+
+Take both siblings across water, wind and stars in the same boat. Build small planets the player can walk around, climb and enter. Let a doorway open onto a place they glimpsed from the water. Give the first gust to someone who needs it and show the effect in the street.
+
+Use Blender and Three.js for the 3D world. Keep keyboard and touch controls, English captions and an illustrated view. Test the launch twice, once across the current and once with it. Which cue helped the player turn the boat?

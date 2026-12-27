@@ -1,0 +1,9 @@
+Selected excerpts from the original Spanish development prompt, translated into English. Private setup details and unrelated production tasks have been omitted.
+
+The visual priority is the planets, physics and particles. The siblings should read through silhouette and gesture. This plan is the reference for an original Mexican adventure in English.
+
+Recommend one approach for creating a static web adventure in English in an isolated folder. First compare Three.js, WebGL 2 and GLB with the alternatives already installed.
+
+Prioritize a single gust shared by water, petals, sail and wake. Explain how to compare two launch orientations and preserve the directional cues when reducing the cost of particles on mobile.
+
+Specify the first twenty-second test. Approach the boat, grasp the bow, turn it, release it crosswise, recover it, then set sail correctly. Include how to switch from 2.5D to 3D mid-grip without losing that state, how to check a touch gesture, and how to bring in scale, pivot and animation from Blender.

@@ -1,0 +1,114 @@
+#inspect{position:absolute;right:var(--h);bottom:82px;padding:0 19px;font-weight:700;font-size:15px;background:linear-gradient(120deg,#ffdb8f,#f2b966);color:#14243b;z-index:3;box-shadow:0 3px 22px #00153180}
+.lefty #inspect{right:auto;left:var(--h)}
+#hud.finished #inspect{right:auto;left:calc(7vw + 161px);bottom:8vh}
+#sign{color:#ffd584;font:italic 18px Georgia,serif}
+#sign:empty{display:none}
+#credit{display:block;font-size:12px;color:#bdd2e0;margin:12px 0}
+#experiment{position:absolute;inset:0;background:linear-gradient(#06102999 0%,transparent 26%,transparent 72%,#06102988 100%);pointer-events:none}
+.experimenting :is(.touch,.desktop,.brand,#hint,#guide,#view,#door,#finds,#echoNotice,#course,#dialogue,#again,#epilogue){display:none!important}
+#hud.experimenting #leave{position:absolute;left:var(--h);right:auto;top:var(--h);bottom:auto;z-index:3;min-width:90px;height:44px;display:flex;background:#07172cdb;color:ivory}
+#experiment .brief{position:absolute;top:clamp(14px,3.4vh,42px);left:50%;transform:translateX(-50%);text-align:center;max-width:65vw;width:max-content;color:#fff6d6;text-shadow:0 2px 9px #040b1a,0 1px 9px #040b1a}
+#where{font:650 11px/1.4 system-ui;letter-spacing:.19em;text-transform:uppercase;color:#ffd18a}
+#purpose{font:italic clamp(22px,2.34vw,39px)/1.12 Georgia,serif;margin:6px 0 3px;letter-spacing:-.023em}
+#clue{font:500 clamp(13px,1.12vw,19px)/1.4 system-ui;color:#fff4e3}
+#resonance{margin:10px auto 0;height:4px;width:154px;background:#d5fcff44;border-radius:9px;overflow:hidden}
+#resonance i{transform-origin:left;display:block;width:100%;height:100%;background:#ffe388}
+.benchControls,.adjust{display:flex;align-items:center;justify-content:center}
+.benchControls{position:absolute;left:50%;bottom:max(17px,3.2vh);transform:translateX(-50%);gap:13px;width:max-content;max-width:100vw}
+.benchControls .adjust,#ballast{border-radius:40px;border:1px solid #ffdea366;background:linear-gradient(120deg,#0e2942f5,#061831f5);padding:6px;color:#ffe9b1;box-shadow:0 5px 28px #0007}
+.adjust span,#ballast{display:flex;flex-direction:column;gap:2px;min-width:84px;text-align:center;align-items:center}
+.adjust b,#ballast b{font:650 11px/1.2 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#ffce83}
+.adjust output,#massRead{font:640 17px/1.25 system-ui;color:#fff4d9;font-variant-numeric:tabular-nums}
+#ballast{height:65px;min-width:98px}
+#ballast small{font-size:10px;color:#a5bfd2}
+#ballast:hover,.adjust button:hover{border-color:#ffe59a}
+.adjust button{width:51px;height:51px;min-width:51px;font-size:22px;background:#1d3954}
+.adjust button.active,.adjust button:active{background:#ffdb8f;color:#112739}
+#experiment.sky.solved .benchControls{visibility:hidden}
+body:has(.experimenting:not([hidden])) #caption{bottom:max(101px,13vh);max-width:85vw;font-size:clamp(17px,1.6vw,26px);padding:6px 13px}
+@media(pointer:coarse){#inspect{bottom:94px}}
+@media(max-width:760px){
+  #inspect{font-size:13px;height:42px;padding-inline:14px}
+  #hud.finished #inspect{left:auto;right:5vw;bottom:8vh}
+  #hud.experimenting #leave{min-width:64px;height:42px;font-size:13px;padding:0 11px}
+  #experiment .brief{max-width:52vw;top:10px}
+  #where{font-size:9px;letter-spacing:.1em}
+  #purpose{font-size:20px}
+  #clue{font-size:12px}
+  .benchControls{gap:7px}
+  .adjust span{min-width:64px}
+  .adjust button{min-width:44px;width:44px;height:44px}
+  #ballast{height:57px;min-width:82px}
+}
+@media(max-width:570px) and (orientation:portrait){
+  #inspect{bottom:105px}
+  #caption:not([hidden])+#hud #inspect{bottom:196px}
+  #hud.finished #inspect,#caption:not([hidden])+#hud.finished #inspect{left:auto;bottom:6vh;right:4vw;max-width:46vw;height:48px;padding:0 10px}
+  #experiment .brief{top:11vh;max-width:92vw}
+  #purpose{font-size:23px}
+  #where{font-size:10px}
+  #clue{font-size:13px}
+  .benchControls{bottom:max(19px,3vh);width:100%;flex-wrap:wrap}
+  .adjust span{min-width:51px}
+  .adjust output,#massRead{font-size:15px}
+  .benchControls #ballast{position:absolute;bottom:65px;height:50px}
+  body:has(.experimenting:not([hidden])) #caption{bottom:calc(125px + 3vh);font-size:16px;max-width:92vw}
+}
+@media(max-height:530px){
+  #experiment .brief{top:7px;max-width:60vw}
+  #where{display:none}
+  #purpose{font-size:19px;margin:0}
+  #clue{font-size:12px}
+  #resonance{margin-top:5px}
+  #hud.experimenting #leave{min-width:65px;top:10px;height:42px}
+  .benchControls{bottom:6px}
+  .adjust span{min-width:68px}
+  .adjust button{min-width:44px;width:44px;height:44px}
+  #ballast{height:55px;min-width:80px}
+  body:has(.experimenting:not([hidden])) #caption{bottom:70px;font-size:15px;padding:4px 10px}
+  #hud.finished #inspect{bottom:5vh}
+  #inspect{bottom:74px}
+}
+@media(max-width:345px){.adjust span{min-width:42px}.adjust button{width:42px;min-width:42px}.benchControls{gap:3px}}
+body:has(.experimenting:not([hidden]) .sky.solved) #caption{bottom:max(16px,5vh)}
+body:has(#hud.finished:not([hidden])) #caption{bottom:calc(8vh + 66px);font-size:clamp(16px,1.6vw,24px);padding:7px 15px}
+@media(max-height:540px) and (orientation:landscape){
+  body:has(#hud.finished:not([hidden])) #caption{max-width:49vw;left:auto;right:2vw;bottom:6vh;transform:none;font-size:14px}
+  #hud.finished #inspect{left:calc(6vw + 131px);height:48px;max-width:calc(45vw - 136px);padding:0 10px}
+  #hud.finished #again{padding-inline:13px}
+}
+@media(orientation:portrait){
+  body:has(#hud.finished:not([hidden])) #caption{bottom:27vh;font-size:16px}
+  #hud.finished #inspect{height:48px}
+}
+@media(max-width:360px) and (orientation:portrait){
+  .benchControls .adjust{padding:3px}
+  .benchControls{gap:4px}
+  .adjust span{min-width:45px}
+  #hud.finished #again{padding-inline:12px}
+  #hud.finished #inspect{font-size:12px}
+}
+
+/* Solved vertices double as the siblings' memory buttons. */
+#starStops{position:absolute;inset:0;pointer-events:none;z-index:2}
+#starStops button{
+ position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:clamp(36px,6.7vmin,62px);height:clamp(36px,6.7vmin,62px);min-width:0;
+ pointer-events:auto;background:transparent;border:none;border-radius:50%;
+ padding:0;box-shadow:none;touch-action:manipulation
+}
+#starStops button:focus-visible,#starStops button:hover{outline:2px solid #ffe9aa;outline-offset:1px}
+#starStops button[aria-pressed=true]{box-shadow:0 0 18px #ffe3a170}
+#starStops canvas{display:none;width:100%;height:100%;position:static;border-radius:100%;background:#ffe5af}
+#starStops[data-paper=true] [aria-pressed=true] canvas{display:block}
+#hud.experimenting .sky.solved .brief{pointer-events:none;text-wrap:balance}
+@media(max-width:620px){
+ #hud.experimenting .sky.solved .brief{top:72px;width:90vw;max-width:90vw}
+ #experiment.sky.solved #clue{max-width:90vw;line-height:1.32}
+}
+@media(max-height:455px) and (orientation:landscape){
+ #hud.experimenting .sky.solved .brief{top:5px}
+ #experiment.sky.solved #purpose{font-size:18px}
+ #experiment.sky.solved #clue{font-size:12px}
+ #experiment.sky.solved #resonance{display:none}
+}
