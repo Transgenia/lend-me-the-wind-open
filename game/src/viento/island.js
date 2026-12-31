@@ -1,3 +1,4 @@
+import {terrace} from '../oficios/light.js'
 import {capacity as tankLimits,goal as targetLitres,balanced as tanksReady} from './cisterns.js'
 import {theRose} from './little-cloud-space.js'
 import {cloudPose} from './little-cloud.js'
@@ -37,6 +38,7 @@ function plaza(p,i){
     }
   }
   if(!water){
+    terrace(g,radius-.17)
     for(let j=-5;j<=5;j++)for(let k=-6;k<=6;k++){
       const x=k*.51+(j%2)*.255,z=.52*j
       if(Math.hypot(x,z)<radius-.44)box(g,[0xc38262,0xcd8c63,0xd5966b,0xe1a878][Math.floor(rnd()*4)],x,.006,z,.503,.024,.512)

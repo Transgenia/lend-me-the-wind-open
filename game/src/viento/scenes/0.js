@@ -1,3 +1,4 @@
+import {piece} from '../../oficios/pieces.js'
 import {T,V,group,box,stone,link,shape,fix,wood,ivory,honey} from '../craft.js'
 import {market,workbench,terrace,folds,breeze,ageOf,sweep,response} from './0-paper.js'
 
@@ -66,6 +67,8 @@ function fanBench(root,compact){
   if(!compact)for(let i=0;i<3;i++){
     box(rack,[0x68bdc7,honey,0x267da0][i],-.35,.931+.029*i,0,.32,.026,.267).rotation.y=i*.141
   }
+  // The smaller keepsake rests beside the working fan and its moving ribs.
+  piece(rack,'abanico',-.348,compact?.914:1.003,.108,.382,.22)
   fix(rack)
 }
 

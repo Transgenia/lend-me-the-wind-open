@@ -174,3 +174,19 @@ body[data-mode=end] #intro{margin-top:16px}
 .wind-book button[aria-pressed=true]{color:var(--navy);background:var(--gold);border-color:var(--gold)}
 #paper .wind-book .gust-choice{font:italic clamp(18px,1.9vw,24px)/1.29 Georgia,serif;color:#ffe6ad;margin:16px 0 7px}
 .wind-book small{display:block;line-height:1.52;font-size:14px;margin-bottom:14px}
+
+/* Each find keeps its own name and keyboard target in the journal. */
+.keepsake-print{
+  display:inline-block;position:relative;isolation:isolate;overflow:hidden;
+  width:34px;aspect-ratio:1;vertical-align:middle;margin-right:10px;
+  background:#fff2d2;border:2px solid #ffe7ab;border-radius:50%;
+  box-shadow:0 0 0 1px #ae642a,0 3px 9px #03070c66;
+}
+.keepsake-print img{position:absolute;max-width:none;mix-blend-mode:multiply}
+#paper>.keepsake-print{
+  width:clamp(83px,24vw,136px);float:right;margin:29px 4px 16px 20px;
+  border-width:7px;outline:1px dashed #9b522b;outline-offset:-5px;
+  box-shadow:0 0 0 2px #b87538,0 0 0 5px #1b2830,0 0 0 6px #facf7f,0 9px 22px #03070c94;
+}
+#paper:has(>.keepsake-print) .log{clear:both}
+#panel .log button:has(.keepsake-print){min-height:42px;text-align:left}

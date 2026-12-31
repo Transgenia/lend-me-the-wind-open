@@ -1,6 +1,7 @@
 // A different craft at the player's feet on every globe. Ink on a continuous
 // longitude keeps every motif where it was when the player walks round again.
 import {T,seeded,tau,cos,sin,PI} from './craft.js'
+import {firedClay} from '../oficios/light.js'
 import {R} from './roam.js'
 const hues=[
  ['#a54f42','#e79353','#fec477','#dfa262','#1c757a','#fcdf9b'],
@@ -118,6 +119,15 @@ export function streetMaterial(i,compact){
  map.colorSpace=T.SRGBColorSpace;map.wrapS=T.RepeatWrapping
  map.anisotropy=compact?2:4;map.name='Tepic · Street '+i
  const mat=new T.MeshStandardMaterial({map,roughness:i===7?.33:.863,metalness:i===7?.21:.018,side:T.DoubleSide})
- mat.addEventListener('dispose',()=>map.dispose())
+ let released=false
+ mat.addEventListener('dispose',()=>{released=true;map.dispose()})
+ if(i===8||i===0||i===3)firedClay().then(image=>{
+   if(!image||released)return
+   c.save()
+   c.globalCompositeOperation='soft-light';c.globalAlpha=.55
+   for(let u=0;u<8;u++)for(let v=0;v<4;v++)c.drawImage(image,u*w/8,v*h/4,w/8,h/4)
+   c.restore()
+   map.needsUpdate=true
+ })
  return mat
 }

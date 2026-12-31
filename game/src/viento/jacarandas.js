@@ -1,3 +1,4 @@
+import {piece} from '../oficios/pieces.js'
 import {T,V,seeded,group,shape,box,link,disc,ring,flat,stroke,halo,fix,house,arch,fiesta,stone,pot,sin,cos,PI,tau,wood,ivory,honey,gold,lit,sun} from './craft.js'
 import {nursery} from './blossom.js'
 import {wrap,channel,halfStream,R,floor,landmarks} from './roam.js'
@@ -468,7 +469,8 @@ export function bakeryInterior(p){
       box(shelf,0xe89849,0,.014,.369,2.212,.051,.054)
       for(let k=-1;k<=1;k++){
         const bread=group(shelf,k*.69,.161,.167);bread.rotation.y=(rnd()-.5)*.64
-        loaf(bread,0,0,0,.708+.132*rnd())
+        const scale=.708+.132*rnd()
+        if(k!==0||j===1||!piece(bread,'panera',0,-.112,-.14,.542))loaf(bread,0,0,0,scale)
       }
     }
     flowerBox(g,side*2.34,3.682,-3.276,1.961,rnd)

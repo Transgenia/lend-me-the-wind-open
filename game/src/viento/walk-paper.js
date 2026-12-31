@@ -1,3 +1,4 @@
+import {drawFind} from './collection.js'
 import {firstBreeze} from './first-breeze.js'
 import {paperSteps} from './pier-paper.js'
 // Hand-cut paper renderer for the walkable side of the map.
@@ -768,7 +769,9 @@ export function paperWalk(c, tools = {}) {
       poly('#f3bd74',[-size*.23,size*.12,-size*.22,-size*.39,0,-size*.56,size*.22,-size*.39,size*.24,size*.12])
       ellipse(color,size*.12,-size*.18,Math.max(1.7,size*.055),Math.max(1.7,size*.055))
     } else if(node.kind==='find') {
-      if(!heldByScene(r.i,node.bit))drawFindIcon(node.icon||'',size,color)
+      if(!heldByScene(r.i,node.bit)){
+        if(!drawFind(c,r.i,node.bit,size,color))drawFindIcon(node.icon||'',size,color)
+      }
       else poly(cream,[0,-size*.49,size*.16,-size*.27,0,0,-size*.16,-size*.27])
     } else if(node.kind==='puzzle') {
       c.beginPath(); c.arc(0,-size*.12,size*.31,PI,TAU); c.lineTo(size*.43,size*.2); c.quadraticCurveTo(0,size*.41,-size*.43,size*.2); c.closePath()

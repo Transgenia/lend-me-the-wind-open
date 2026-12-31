@@ -1,3 +1,4 @@
+import {openPieces,pottery,planter} from '../oficios/pieces.js'
 import {graphicsOptions,pixelController} from '../graphics.js'
 import {webglSurface} from '../webgl-surface.js'
 import {planetWeather} from './idle-planets-space.js'
@@ -309,7 +310,21 @@ export function theatre(canvas,gpu=null){
 }
 
 export async function startStage(canvas,preferGPU=false,recover=()=>{}){
-  await Promise.all([openWorkshop(),globes().catch(()=>null)])
+  await Promise.all([openWorkshop(),globes().catch(()=>null),openPieces({
+    maceta:pottery,jardinera:planter,
+    farol:new URL('../oficios/farol.glb',import.meta.url).href,
+    panera:new URL('../oficios/panera.glb',import.meta.url).href,
+    cantaro:new URL('../oficios/cantaro.glb',import.meta.url).href,
+    taza:new URL('../oficios/taza.glb',import.meta.url).href,
+    campana:new URL('../oficios/campana.glb',import.meta.url).href,
+    paloma:new URL('../oficios/paloma.glb',import.meta.url).href,
+    sol:new URL('../oficios/sol.glb',import.meta.url).href,
+    banco:new URL('../oficios/banco.glb',import.meta.url).href,
+    llave:new URL('../oficios/llave.glb',import.meta.url).href,
+    bolillo:new URL('../oficios/bolillo.glb',import.meta.url).href,
+    reloj:new URL('../oficios/reloj.glb',import.meta.url).href,
+    abanico:new URL('../oficios/abanico.glb',import.meta.url).href
+  })])
   if(preferGPU&&isSecureContext&&navigator.gpu){
     const {createGPU}=await import('./gpu.js')
     const gpu=await createGPU(canvas,recover)

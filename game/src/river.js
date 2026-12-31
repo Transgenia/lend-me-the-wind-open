@@ -17,12 +17,38 @@ export function riverAt(u,v){
   return {p:route.getPointAt(u).addScaledVector(across,v*width(u)).addScaledVector(up,-.05*v*v),along,up,across}
 }
 
+// The boat's progress and camera use the original arc length. Only the
+// visible water continues past the mooring, into the solid core of Orb8.
+const playableRows=96,shoreRows=18,waterRows=playableRows+shoreRows
+const fullSpan=waterRows/playableRows
+const berth=route.getPointAt(1)
+const inlet=new T.CatmullRomCurve3([
+  berth,berth.clone().addScaledVector(route.getTangentAt(1),.31),
+  V(3.22,2.355,-4.58),V(3.98,2.30,-4.65)
+])
+function visibleWater(u,v){
+  if(u<=1)return riverAt(u,v)
+  const t=Math.min(1,(u-1)/(fullSpan-1))
+  const along=inlet.getTangentAt(t)
+  // Keep the surface readable as the perspective approaches edge-on.
+  const bank=-.28*T.MathUtils.smoothstep(t,0,.64)
+  const across=V(-along.z,bank,along.x).normalize()
+  const up=across.clone().cross(along).normalize()
+  const p=inlet.getPointAt(t).addScaledVector(across,v*surfaceWidth(u)).addScaledVector(up,-.05*v*v)
+  return {p,along,up,across}
+}
+function surfaceWidth(u){
+  return u<=1?width(u):width(1)-.105*T.MathUtils.smoothstep(u,1,fullSpan)
+}
+
 function water(scene,river,noise,uniforms){
-  const geo=new T.PlaneGeometry(river?1:32,river?1:24,river?11:(lightweight?44:58),river?96:(lightweight?19:28))
+  const geo=new T.PlaneGeometry(river?1:32,river?1:24,river?11:(lightweight?44:58),river?waterRows:(lightweight?19:28))
   const pos=geo.attributes.position,uv=geo.attributes.uv
   if(river){
     for(let i=0;i<pos.count;i++){
-      const {p}=riverAt(uv.getY(i),uv.getX(i)*2-1)
+      // Keep the wave texture and all 97 original cross sections in place.
+      uv.setY(i,(waterRows-Math.floor(i/(geo.parameters.widthSegments+1)))/playableRows)
+      const {p}=visibleWater(uv.getY(i),uv.getX(i)*2-1)
       pos.setXYZ(i,p.x,p.y,p.z)
     }
   }else{
@@ -139,10 +165,11 @@ export function makeRiver(scene){
   const dummy=new T.Object3D()
   scene.add(petals)
   for(let i=0;i<86;i++)petals.setColorAt(i,new T.Color([0xff2570,0xfba228,0xff8a9c,0xc7135e][i%4]))
-  const samples=Array.from({length:513},(_,i)=>riverAt(i/512,0))
+  const sampleCount=512*fullSpan
+  const samples=Array.from({length:sampleCount+1},(_,i)=>visibleWater(i/512,0))
   function place(u,v,h){
-    const j=u*512,k=Math.floor(j),s=samples[k],r=samples[Math.min(512,k+1)]
-    return s.p.clone().lerp(r.p,j-k).addScaledVector(s.across,v*width(u)).addScaledVector(s.up,h-.05*v*v)
+    const j=u*sampleCount,k=Math.floor(j),s=samples[k],r=samples[Math.min(sampleCount,k+1)]
+    return s.p.clone().lerp(r.p,j-k).addScaledVector(s.across,v*surfaceWidth(u*fullSpan)).addScaledVector(s.up,h-.05*v*v)
   }
   const path=[]
   let lastTime=0,drift=0
