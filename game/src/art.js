@@ -1,3 +1,6 @@
+import {terrace,windowLight,inlay,tile} from './oficios/light.js'
+import {piece} from './oficios/pieces.js'
+import {printingPlate} from './chart.js'
 import {sole,pelvisHeight,forwardKnee,tuck} from './stance.js'
 import {idlePose} from './idle-poses.js'
 import * as T from 'three'
@@ -64,7 +67,7 @@ export function bake(p) {
   inv.copy(p.matrixWorld).invert()
   const parts=[]
   p.traverse(m=>{
-    if(!m.isMesh || !m.material.isMeshStandardMaterial)return
+    if(!m.isMesh || !m.material.isMeshStandardMaterial || m.material.map)return
     const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()
     g.deleteAttribute('uv')
     g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld))
@@ -80,7 +83,8 @@ export function bake(p) {
 }
 export function courtyard(scene){
   const p=group(scene),rnd=seeded(176)
-  const sun=lit(0xffb451),wood=0x522332
+  const sun=lit(0xffb451),wood=0x522332,glass=windowLight()
+  terrace(p,3.01,true)
   box(p,0x493144,-3.24,-.38,-.52,6.19,.81,3.0)
   for(let i=0;i<11;i++){
     const x=-.4-i*.55
@@ -96,16 +100,23 @@ export function courtyard(scene){
   }
   for(const x of [-5.55,-3.64,-1.75]){
     box(p,wood,x,1.23,-2.92,1.21,1.98,.18)
-    box(p,sun,x,1.25,-2.815,1.05,1.73,.04)
+    box(p,glass,x,1.25,-2.815,x===-1.75?-1.05:1.05,1.73,.04)
     for(const y of [.9,1.54])box(p,wood,x,y,-2.774,1.09,.049,.06)
     box(p,wood,x,1.24,-2.77,.046,1.8,.065)
     box(p,wood,x,.33,-2.74,1.3,.08,.29)
+    if(x!==-1.75)piece(p,'jardinera',x,.368,-2.69,.66)
     halo(p,0xff8127,2.8,x,1.15,-2.49,.36)
   }
   for(let i=0;i<4;i++){
     const x=-5.94+i*1.76
     box(p,0xd58b54,x,1.0,-1.57,.34,2,.36)
     for(const y of [.15,1.89])rounded(p,0xb6744b,x,y,-1.57,.46,.22,.48,.024)
+    // Cover the join between consecutive arches with a raised pier.
+    box(p,0xbe6a40,x,2.401,-1.431,.151,.632,.053)
+    box(p,wood,x,2.378,-1.394,.099,.099,.034).rotation.z=PI*.25
+    box(p,0xffc969,x,2.378,-1.367,.061,.061,.023).rotation.z=PI*.25
+    for(const y of [.264,1.757])box(p,0x364e52,x,y,-1.57,.393,.061,.401)
+    for(const y of [.31,1.71])box(p,0xffc16c,x,y,-1.57,.398,.025,.408)
     if(i<3){
       const arc=new T.Shape()
       arc.moveTo(-.91,1.98);arc.lineTo(-.70,1.98)
@@ -115,6 +126,7 @@ export function courtyard(scene){
     }
   }
   for(const y of [2.84,2.92])box(p,wood,-3.92,y,-1.55,6.95,.09,.77)
+  inlay(p,tile,-3.28,2.767,-1.374,5.23,.145,35)
   for(let i=0;i<51;i++){
     const x=-.49-i*.135
     rod(p,[0xb0412b,0xba532e,0x913522][i%3],V(x,2.94,-1.11),V(x,3.42,-2.35),.084,.078,7)
@@ -133,8 +145,10 @@ export function courtyard(scene){
   }
   const pot=(x,z,s)=>{
     shade(x,z,1.23*s,.86*s)
-    rod(p,0xa64a2a,V(x,.04,z),V(x,.04+.45*s,z),.14*s,.215*s)
-    rod(p,0xd87542,V(x,.42*s,z),V(x,.51*s,z),.23*s,.23*s)
+    if(!piece(p,'maceta',x,.043,z,.558*s,x*.96)){
+      rod(p,0xa64a2a,V(x,.04,z),V(x,.04+.45*s,z),.14*s,.215*s)
+      rod(p,0xd87542,V(x,.42*s,z),V(x,.51*s,z),.23*s,.23*s)
+    }
     for(let i=0;i<15;i++){
       let a=i*2.4,b=rnd()*.26*s
       const leaf=chip(p,[0x2a6761,0x346048,0x83a34d][i%3],x+b*sin(a),.68*s,z+b*cos(a),.06*s,(.13+rnd()*.26)*s,.072*s)
@@ -142,8 +156,14 @@ export function courtyard(scene){
     }
   }
   pot(-.74,-1.02,1.12);pot(-2.86,-.93,.79);pot(-3.95,.59,1.02)
+  const pine=new URL('./oficios/madera.webp',import.meta.url).href
   for(const [x,y,z,w] of [[-2,.31,-.8,.64],[-2.68,.26,-.74,.51],[-2.11,.76,-.85,.43]]){
     rounded(p,0xc07e46,x,y,z,w,w*.85,w*.79,.017)
+    inlay(p,pine,x,y,z+w*.396,w-.022,w*.85-.02,1,.48)
+    const label=box(p,0xffe2ae,x-w*.256,y+.055,z+w*.398,w*.24,w*.153,.006)
+    label.rotation.z=.115
+    box(p,0x206467,x-w*.282,y+.062,z+w*.409,w*.104,.016,.006).rotation.z=.115
+    box(p,0xbd5031,x-w*.196,y+.071,z+w*.409,w*.043,.027,.006).rotation.z=.115
     box(p,0xe0aa71,x,y,z,w*.14,w*.86,w*.803)
     box(p,0x8d512a,x,y+w*.425,z,w,.009,.015)
   }
@@ -305,6 +325,29 @@ export function person(scene,big,expressive=false){
     strokeMesh(body,suit,[[.115,.785,side*.085],[.137,.70,side*.092],[.14,.60,side*.09]],.016,6)
     blob(body,0xf2b448,.148,.755,side*.092,.011,.011,.011)
   }
+  // Embroidered compass on Lía's bib, rising sun on Nico's shirt.
+  // All stitches move with the torso, never with a hand or a gesture.
+  const trim=group(body)
+  const gold=big?0xffd070:0xffda8a
+  if(big){
+    for(const k of [-1,1]){
+      rod(trim,0x399792,V(.145,.649,.061*k),V(.166,.726,.057*k),.005)
+      rod(trim,0xffbb50,V(.145,.649,.061*k),V(.153,.622,0),.003)
+    }
+    strokeMesh(trim,0x66b9ae,[[.163,.727,-.067],[.175,.727,0],[.163,.727,.067]],.006,5)
+  }
+  for(let j=0;j<8;j++){
+    const a=j*PI/4,l=j%2?.027:.042
+    if(big){
+      const tip=V(.163+l*.26*sin(a),.677+l*sin(a),l*cos(a))
+      rod(trim,gold,V(.163,.677,0),tip,.008,.001,4)
+    }else{
+      rod(trim,gold,V(.163+.006*sin(a),.677+.028*sin(a),.028*cos(a)),
+        V(.163+.012*sin(a),.677+.048*sin(a),.048*cos(a)),.005,.003,5)
+    }
+  }
+  blob(trim,big?0xf07830:gold,.165,.677,0,.008,big?.01:.021,big?.01:.021)
+  bake(trim)
   const joints=[]
   for(const side of [-1,1]){
     // Tailored profiles run from shoulder to cuff, elbow to wrist and hip
@@ -562,20 +605,61 @@ export function person(scene,big,expressive=false){
   }
   return {actor,pose,body,head,fan,shadow,hand:joints[1].hand,freeHand:joints[0].hand}
 }
+// Share the print across all sets. The light is baked into each crease, so
+// the unlit paper keeps its translucency even under the nighttime sky.
+let paperTexture
+function fold(hull,a,b,c,tints){
+  const print=printingPlate()
+  if(print&&!paperTexture){
+    paperTexture=new T.CanvasTexture(print.canvas)
+    paperTexture.name='Tepic · Carta del río'
+    paperTexture.colorSpace=T.SRGBColorSpace
+    paperTexture.anisotropy=4
+    print.ready.then(()=>{paperTexture.needsUpdate=true})
+  }
+  const mat=lit(0xffffff)
+  mat.map=paperTexture||null;mat.vertexColors=true
+  const {geometry}=tri(hull,mat,...a,...b,...c)
+  const uv=[a,b,c].flatMap(([x,y])=>[.5+x/.28,y/.14])
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  geometry.setAttribute('color',new T.Float32BufferAttribute(tints.flatMap(c=>new T.Color(c).toArray()),3))
+}
+
+// Project a feathered footprint onto the two actual folds at a seat. The
+// seam moves with the hull and nothing extends beyond the edge of the paper.
+export function seatShade(hull,seat){
+  const right=seat.x>0
+  const tip=[right?.14:-.14,.046,0],centre=[0,.038,.057]
+  const points=[tip,[right?.074:-.073,0,.018],centre,tip,centre,[0,.046,0]]
+  const geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3))
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(points.flatMap(([x,y,z])=>[
+    .5+(x-seat.x)/.115,.5+(y-seat.y-.48*(z-seat.z))/.074
+  ]),2))
+  const shadow=new T.MeshBasicMaterial({map:glowMap,color:0x681d31,transparent:true,opacity:.77,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,depthWrite:false,side:T.DoubleSide})
+  return shape(hull,geometry,shadow,0,0,0)
+}
 export function cast(scene,expressive=false){
   const lia=person(scene,true,expressive),nico=person(scene,false,expressive)
   const hull=group(scene);hull.name='Hull'
   const bow=group(hull,.14,.046,0);bow.name='BowGrip'
+  const a=[-.14,.046,0],b=[.14,.046,0],f=[0,.127,0]
   for(const k of [-1,1]){
-    const a=[-.14,.046,0],b=[.14,.046,0],c=[-.073,0,.018*k],d=[.074,0,.018*k],e=[0,.038,k*.057],f=[0,.127,0]
-    tri(hull,lit(k>0?0xffc86c:0xffab46),...a,...c,...e)
-    tri(hull,lit(0xffeaba),...b,...d,...e)
-    tri(hull,lit(0xffdc83),...c,...d,...e)
-    tri(hull,lit(0xffae4b),...c,...d,...f)
-    tri(hull,lit(k>0?0xfffae2:0xffce70),...a,...b,...e)
+    const c=[-.073,0,.018*k],d=[.074,0,.018*k],e=[0,.038,k*.057]
+    fold(hull,a,c,e,[0xffebaf,0xe87848,k>0?0xffce77:0xffaf60])
+    fold(hull,b,d,e,[0xffffff,0xffb264,0xfff5c5])
+    fold(hull,c,d,e,[0xffa744,0xffc556,0xffffd7])
+    fold(hull,c,d,f,[0xdc7237,0xf48836,0xffca5f])
+    fold(hull,a,b,e,[0xffd68c,0xffe3a2,k>0?0xffffff:0xffc351])
   }
-  tri(hull,lit(0xfff6ca),-.067,.032,.014,0,.127,0,.007,.035,.019)
-  tri(hull,lit(0xffd37b),.067,.032,.014,0,.127,0,.007,.035,.019)
+  const seam=[.007,.035,.019]
+  fold(hull,[-.067,.032,.014],f,seam,[0xffe497,0xffffff,0xfffae4])
+  fold(hull,[.067,.032,.014],f,seam,[0xffdd86,0xfff1ae,0xffab51])
+  // Thin folded hems catch light as the boat rolls.
+  const edge=lit(0xfff9d9)
+  for(const tip of [a,b])rod(hull,edge,V(...tip),V(0,.038,.057),.00036,.00086,5)
+  rod(hull,edge,V(...f),V(...seam),.00027,.00083,5)
   halo(hull,0xffaa30,.64,0,.036,.03,.45)
   const lamp=set(hull,new T.PointLight(0xff9a36,.09,.59),0,.136,0)
   return {lia,nico,hull,bow,lamp}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Papel y luz · Lend Me the Wind</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow">
+        <svg viewBox="0 0 36 24" width="35" height="24" aria-hidden="true">
+          <path d="M18 1L7 17H30Z" fill="#ffdda1"/>
+          <path d="M0 11L18 17L36 11L27 23H9Z" fill="#d98649"/>
+          <path d="M9 23L36 11L27 23Z" fill="#fff2cf"/>
+        </svg>Transgenia · <span lang="es">Papel y luz</span>
+      </div>
+      <h1>Lend Me <i>the Wind</i></h1>
+    </div>
+    <nav id="modes" aria-label="Gallery">
+      <button id="tabScene" aria-pressed="true" aria-controls="compare">Before and after</button>
+      <button id="tabModels" aria-pressed="false" aria-controls="models">14 miniatures</button>
+    </nav>
+  </header>
+  <section id="compare" aria-label="Compare scenes">
+    <div id="scenes" role="group" aria-label="Scenes"></div>
+    <div id="picture">
+      <img id="after" alt=""><img id="before" alt="">
+      <input type="range" id="range" min="0" max="100" value="14" aria-label="Percent of original scene visible">
+      <div id="divide" aria-hidden="true"><span>↔</span></div><b>Before</b><b>After</b>
+    </div>
+    <div class="row">
+      <div aria-live="polite"><h2 id="sceneName"></h2><p id="description"></p></div>
+      <div class="options"><button id="left">Original</button><button id="right">New art</button></div>
+    </div>
+  </section>
+  <section id="models" aria-label="Inspect miniatures" hidden>
+    <div>
+      <div id="object">
+        <canvas id="canvas" tabindex="0" aria-label="Drag or use the arrow keys to rotate the model"></canvas>
+        <img id="reference" hidden alt="">
+        <small id="pieceName" aria-live="polite"></small>
+        <button id="prev" aria-label="Previous model">‹</button>
+        <button id="next" aria-label="Next model">›</button>
+        <div class="row"><span id="triangles"></span><button id="reset">Reset view</button></div>
+      </div>
+      <p id="hint" role="status">Drag or use the arrow keys to turn the models used in the game.</p>
+    </div>
+    <div id="choices" role="group" aria-label="Choose a miniature"></div>
+  </section>
+  <footer>
+    <span>Community edition · Tepic, Nayarit · <a href="../../">Play the game</a></span>
+    <span>Art with Voyager · GPT Image 2.6 Sunburst and Tripo P2</span>
+  </footer>
+</main>
+</body>
+</html>

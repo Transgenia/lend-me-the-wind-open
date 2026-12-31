@@ -1,3 +1,4 @@
+import {piece} from '../oficios/pieces.js'
 // The courtyard materials, characters and folds are shared with the first journey.
 import * as T from 'three'
 import {V,box,blob,group,shape,rod,tri,bake,halo,seeded,lit} from '../art.js'
@@ -33,21 +34,25 @@ export function star(p,c,x,y,z,r=.1){
   }
   return s
 }
-export function lantern(p,x,y,z,size=1){
+export function lantern(p,x,y,z,size=1,detailed=true){
   const g=group(p,x,y,z);g.scale.setScalar(size)
   disc(g,wood,0,.11,0,.013,.25,.02,7)
-  disc(g,gold,0,.33,0,.095,.215,.068,8)
-  disc(g,dark,0,.48,0,.024,.1,.128,6)
-  disc(g,wood,0,.218,0,.092,.035,.089,8)
-  for(const k of [-1,1])box(g,wood,k*.065,.335,.05,.012,.2,.016)
+  if(!detailed||size<.96||!piece(g,'farol',0,.175,0,.394,.13)){
+    disc(g,gold,0,.33,0,.095,.215,.068,8)
+    disc(g,dark,0,.48,0,.024,.1,.128,6)
+    disc(g,wood,0,.218,0,.092,.035,.089,8)
+    for(const k of [-1,1])box(g,wood,k*.065,.335,.05,.012,.2,.016)
+  }
   halo(g,0xff942d,1.4,0,.33,.05,.7)
   return g
 }
-export function pot(p,x,y,z,scale=1,flowers=false){
+export function pot(p,x,y,z,scale=1,flowers=false,detailed=true){
   const g=group(p,x,y,z);g.scale.setScalar(scale)
-  disc(g,clay,0,.135,0,.18,.27,.108,10)
-  disc(g,honey,0,.25,0,.195,.05,.195,10)
-  disc(g,dark,0,.278,0,.16,.016,.16,10)
+  if(!detailed||scale<.78||!piece(g,'maceta',0,0,0,.387,x+z)){
+    disc(g,clay,0,.135,0,.18,.27,.108,10)
+    disc(g,honey,0,.25,0,.195,.05,.195,10)
+    disc(g,dark,0,.278,0,.16,.016,.16,10)
+  }
   for(let j=0;j<10;j++){
     const a=j*2.4,h=.25+.16*sin(j*.79)
     const b=stone(g,[0x008578,0x45805a,0x71a94d][j%3],.12*cos(a),.34+h*.35,.12*sin(a),.048,h*.62,.068)
@@ -88,6 +93,8 @@ export function house(p,x,y,z,w,h,color,yaw=0){
   const d=w*.78
   box(g,color,0,h*.5,0,w,h,d)
   box(g,wood,0,.08,0,w+.03,.16,d+.03)
+  box(g,wood,0,h-.039,0,w+.066,.057,d+.077)
+  box(g,0xffc475,0,h-.088,d*.5,.99*w,.038,.047)
   const count=Math.max(1,Math.floor(w/.39))
   for(let i=0;i<count;i++){
     const u=(i+.5-count/2)*w/count,v=h*.61
@@ -96,6 +103,9 @@ export function house(p,x,y,z,w,h,color,yaw=0){
     box(g,wood,u,v,d*.5+.053,.02,.35,.02)
     box(g,wood,u,v+.036,d*.5+.053,.2,.022,.02)
     box(g,ivory,u,v-.21,d*.5+.047,.268,.043,.101)
+    box(g,wood,u,v+.215,d*.5+.047,.276,.043,.093)
+    box(g,0xffc77f,u,v+.238,d*.5+.056,.305,.022,.084)
+    for(const k of [-1,1])box(g,0x944537,u+k*.134,v-.239,d*.5+.036,.041,.074,.08)
   }
   for(const k of [-1,1]){
     const roof=group(g,0,h+.1,k*d*.27);roof.rotation.x=k*.43

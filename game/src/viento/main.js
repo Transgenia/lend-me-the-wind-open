@@ -1,3 +1,4 @@
+import {stamp as showStamp} from './collection.js'
 import {wantsWebGPU} from '../graphics.js'
 import {genURL} from './maker-ink.js'
 import {deckLife} from '../deck-life.js'
@@ -905,6 +906,7 @@ function show(kind){
   case 'postcard':
    title('My little arrow');postcard(paper,secret(),true,legacy?.firstGift,legacy?.wind,done);break
   case 'keepsake':{
+   showStamp(paper,finding.index??s.i,finding.bit)
    title(finding.label)
    para(finding.story)
    put(paper,'p',finding.clue,'log')
@@ -1026,9 +1028,12 @@ function show(kind){
      put(item,'b',(i===5?'✦':i===6?'Home':(1+visited.filter(v=>v!==5).indexOf(i)))+' · '+label[i]+' / '+heroes[i])
      if(choices[i]!==undefined)put(item,'p',lines[i+(choices[i]?'f0':'e0')])
      if(hasFinds(i))for(let j=0;j<3;j++){
-       if(found[i]&(1<<j))button(item,keepsakes[i][j].label,()=>{
-         finding={...keepsakes[i][j],index:i,bit:1<<j};show('keepsake')
-       },'textlink')
+       if(found[i]&(1<<j)){
+         const entry=button(item,keepsakes[i][j].label,()=>{
+           finding={...keepsakes[i][j],index:i,bit:1<<j};show('keepsake')
+         },'textlink')
+         showStamp(entry,i,1<<j)
+       }
      }
      if(hasFinds(i))for(let j=0;j<2;j++)if(tokens[i]&(1<<j))put(item,'small','✧ '+sides[i][j].title+'  ')
      if(hasFinds(i)&&done.includes(i))put(item,'small',' · Harbour open')

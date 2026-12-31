@@ -1,3 +1,4 @@
+import {openPieces,pottery,planter} from './oficios/pieces.js'
 import {graphicsOptions,pixelController} from './graphics.js'
 import {webglSurface} from './webgl-surface.js'
 import {tepicHorizon,miniature} from './viento/horizon-space.js'
@@ -38,7 +39,8 @@ export async function makeWorld(canvas,onCameraMove,device=null,drawOnPaper=fals
     new T.TextureLoader().loadAsync(base+'tepic.webp'),
     loader.loadAsync(lightweight?base+'tejados-low.glb':base+'tejados.glb'),
     loader.loadAsync(base+'ventanas.glb'),
-    loader.loadAsync(base+'terrazas.glb')
+    loader.loadAsync(base+'terrazas.glb'),
+    openPieces({maceta:pottery,jardinera:planter})
   ])
   plate.colorSpace=T.SRGBColorSpace
   plate.center.set(.5,.5)

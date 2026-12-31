@@ -12,7 +12,7 @@ import {starCurrent} from './sidereal-space.js'
 import {scoutOverWater} from './bird-flight.js'
 import {T,V,group,shape,box,blob,stone,link,tri,star,halo,lit,disc,ring,flat,stroke,tree,house,arch,lantern,pot,fix,seeded,wood,ivory,sun,gold,ice,tau,PI,sin,cos} from './craft.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {cast} from '../art.js'
+import {cast,seatShade} from '../art.js'
 import {sky,confetti} from './sky.js'
 import {clamp} from './tide.js'
 import {tepicHorizon,miniature} from './horizon-space.js'
@@ -140,6 +140,8 @@ export function crossingSpace(gpu){
   }
   const boat=group(scene),{hull,nico,lia,lamp}=cast(boat,true)
   hull.scale.setScalar(11.4);lamp.intensity=.22;lamp.distance=2.6
+  seatShade(hull,seatAt(false))
+  const starboardShade=seatShade(hull,seatAt(true))
   const wind=airCurrent(air,hull)
   const skyVisitor=airVisits(scene),starVisitor=starVisits(scene),lagoonVisitor=waterVisits(scene)
   const placeCue=projectedKeel(hull)
@@ -169,7 +171,7 @@ export function crossingSpace(gpu){
   boatPatch.rotation.x=-.14
   box(boatPatch,0x138d86,0,0,0,.03,.021,.0028)
   for(const k of [-1,1])link(boatPatch,0xffedc6,[-.009,.006*k,.002],[.009,-.006*k,.002],.0011)
-  const line=shipFlag(hull)
+  const {flutter}=shipFlag(hull)
   const aqueduct=group(scene),masonry=group(aqueduct)
   for(let j=-2;j<=2;j++){
     const cx=j*2.24
@@ -303,7 +305,7 @@ export function crossingSpace(gpu){
     boat.scale.setScalar(boatScale*(revealActive&&revealIndex===0 ? .78+.22*waterArrival : 1))
     boat.position.set(revealX,lift+.063+jumpLift+2.12*descent,revealZ)
     boat.rotation.set(.041*sin(renderTime*1.31)-.06*descent,-.05-.162*steer-.154*k+.29*profile,.047*sin(renderTime*1.66)+lift*.155+.039*steer+.12*descent)
-    line.rotation.x=.072*sin(renderTime*2.3)
+    flutter(renderTime)
     for(const actor of [lia,nico]){
       const big=actor===lia
       actor.actor.visible=!(j.solo&&actor===nico)
@@ -335,7 +337,7 @@ export function crossingSpace(gpu){
       }
       actor.shadow.visible=false
     }
-    fan.visible=!j.solo
+    starboardShade.visible=fan.visible=!j.solo
     fan.position.copy(nico.hand.position)
     fan.rotation.y=-.39
     fan.rotation.z=.164+.17*sin(1.79*renderTime)+(fan.userData.idleTilt||0)

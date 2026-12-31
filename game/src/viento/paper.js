@@ -1,3 +1,4 @@
+import {printFolds,printingPlate} from '../chart.js'
 import {stoolPose} from './tide.js'
 import {plazaCloud} from './little-cloud-paper.js'
 import {paperWeather} from './idle-planets-paper.js'
@@ -26,6 +27,7 @@ function ease(x,a,b){
 
 // All scenes draw in CSS pixels. Local illustrations use a 100-unit character height.
 export function paperTheatre(canvas){
+  printingPlate()
   const c = canvas.getContext('2d',{alpha:false})
 
   let w,h,t,short,portrait
@@ -99,6 +101,7 @@ export function paperTheatre(canvas){
     cut('#ffcf7e',-59,-35,33,0,-29,0)
     cut('#fff7d9',62,-35,33,0,-24,0)
     cut('#eb9f58',-59,-35,1,-13,-29,0)
+    printFolds(c)
     line('#a64837',1.4,-59,-35,-29,0,33,0,62,-35)
     line(cream,1.8,-59,-35,0,-12,62,-35)
     if(patched){

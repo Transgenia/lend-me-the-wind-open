@@ -1,3 +1,4 @@
+import {piece} from '../oficios/pieces.js'
 import {kilnMark} from './maker-tile.js'
 import {baker} from '../neighbours.js'
 import {breadCue} from './home-cues.js'
@@ -32,7 +33,8 @@ function washing(globe,point,update){
  box(stand,0x874139,0,.322,0,1.32,.64,.555)
  box(stand,0xffdb8c,0,.66,.045,1.46,.067,.62)
  box(stand,0x563140,0,.319,.287,.98,.465,.055)
- for(let j=0;j<6;j++){
+ const basket=piece(stand,'panera',.304,.694,.014,.518,-.22)
+ for(let j=0;j<(basket?3:6);j++){
     const x=(j-2.5)*.196
     blob(stand,0xf4ad56,x,.757,0,.102,.096,.18)
     for(let n=0;n<3;n++)box(stand,0xffdea0,x,.838,(n-1)*.072,.089,.013,.021).rotation.y=-.24

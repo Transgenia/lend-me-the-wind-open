@@ -20,7 +20,9 @@ In a mixed file, a camera or animation function is program code. A line spoken b
 
 ## Acknowledgments and third-party terms
 
-The imagery of *¡Buen viaje!* and *Vente con nosotros* by Amado Nervo inspired this game. Rights in other works remain with their respective holders. The game was developed with AI assistance, including OpenAI models and Codex. The backdrop is an artistic interpretation of the Tepic valley. Blender was used to prepare the 3D assets.
+The imagery of *¡Buen viaje!* and *Vente con nosotros* by Amado Nervo inspired this game. Rights in other works remain with their respective holders. The game was developed with AI assistance, including OpenAI models and Codex. The backdrop is an artistic interpretation of the Tepic valley. Blender was used to prepare the original 3D assets.
+
+The paper and light edition adds illustrations, surface textures and reference images generated with GPT Image 2.6 Sunburst through Voyager. Fourteen miniatures were generated from those references with Tripo P2. The game uses local WebP images and optimized GLB meshes with embedded textures. The player assets in `game/src/oficios/`, the screenshots and the four reference thumbnails in `game/lab/papel-y-luz/images/` follow the creative material notice above.
 
 | Component | License |
 | --- | --- |

@@ -39,3 +39,13 @@ The renderer can be replaced while the simulation remains in the same tab. A rej
 5. Try a real phone, an integrated GPU and a discrete GPU. A successful desktop emulation does not measure phone temperature, power or touch comfort.
 
 [Three.js WebGPU renderer](https://threejs.org/manual/pages/webgpurenderer) · [WebGPU adapter preferences](https://www.w3.org/TR/webgpu/#dom-gpurequestadapteroptions-powerpreference) · [Browser regression tests](../qa/graphics.mjs)
+
+## Paper and light edition
+
+The courtyard, the voyage and the illustrated view share a printed chart. The coordinates in `game/src/chart.js` cover the 280 mm hull. Keep the twelve original triangular folds and both seat positions when changing the artwork. The flag uses the same elapsed time as the boat. Its free edge moves while its sewn edge stays on the pole.
+
+The files in `game/src/oficios/` travel with the build. WebP supplies the original paper, wood, textile, tile and clay surfaces. Ten individual drawings and four sheets supply the journal. Each entry uses its existing island and find bit, so picking up an object and returning through the journal select the same drawing. The illustrated street uses the same art with the original paths as fallback.
+
+The 14 GLB files contain their own JPEG textures. The miniatures were generated from individual references with Tripo P2, then simplified with glTF Transform and meshoptimizer. The lantern uses its color texture for emission. Each model is normalized to its longest side on placement. The master faces +X and the theatre faces +Z. Distant street rails continue to use the simple geometry. The scene loader gives the optional models 1.1 seconds in parallel with the existing scenery. A model that misses the first scene can appear on the next visit. Textured meshes keep their UVs when other geometry is batched.
+
+To check the art, run `npm test` and `npm run build` in `game/`. Serve `game/dist/` over HTTP. Compare the courtyard, the first crossing and the Tejados bakery with `?gpu=off` and `?view=paper`. Check the journal on a phone, the carpet in the bakery and the six o'clock face of the clock. After clearing the cache, blocking one optional model request should leave the route playable.

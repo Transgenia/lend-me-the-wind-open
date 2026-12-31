@@ -8,6 +8,17 @@ It is Lía and Nico’s last night in Tepic, Mexico. She wants to take the sky w
 
 ![A curved street of Tejados seen from orbit, with a small house above Tepic’s mountains](docs/images/tejados.jpg)
 
+## Papel y luz · Paper and light
+
+Nico folds a map into a boat. We wanted players to see the river he drew even when the boat is small on screen. Follow the ink across the folds, then look for the shadows beneath Lía and Nico.
+
+| Before | Paper and light |
+| --- | --- |
+| ![Lía and Nico cross the water on a plain paper boat](game/lab/papel-y-luz/images/crossing-before.webp) | ![The same boat with printed contours, a compass rose and a curved flag](game/lab/papel-y-luz/images/crossing-after.webp) |
+| ![The original courtyard with amber windows and plain pots](game/lab/papel-y-luz/images/courtyard-before.webp) | ![Curtains, bugambilias and painted pottery in the same courtyard](game/lab/papel-y-luz/images/courtyard-after.webp) |
+
+[Compare all six scenes and follow the art process](docs/papel-y-luz.md). To turn the 14 miniatures in 3D, run the development server below and open `/lab/papel-y-luz/`. The [gallery](game/lab/papel-y-luz/) reads the same models as the game.
+
 ## Run it
 
 Use Node.js 24 or 26 and npm. The browser checks and unit tests were run on Node 26.13.

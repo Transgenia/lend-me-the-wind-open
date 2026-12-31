@@ -1,3 +1,4 @@
+import {printFolds,printingPlate} from './chart.js'
 import {paperChild} from './paper-child.js'
 import {patioPose} from './patio-pose.js'
 import {paperRoll,paperSeat} from './viento/seats.js'
@@ -19,6 +20,7 @@ function ease(x,a,b){
 
 // All scenes draw in CSS pixels. Local illustrations use a 100-unit character height.
 export function illustrated(canvas){
+  printingPlate()
   const c = canvas.getContext('2d',{alpha:false})
   const targets = {spots:[]}
   let w,h,t,short,portrait,renderCount=0,steady=false
@@ -96,6 +98,7 @@ export function illustrated(canvas){
     cut('#ffcf7e',-59,-35,33,0,-29,0)
     cut('#fff7d9',62,-35,33,0,-24,0)
     cut('#eb9f58',-59,-35,1,-13,-29,0)
+    printFolds(c)
     line('#a64837',1.4,-59,-35,-29,0,33,0,62,-35)
     line(cream,1.8,-59,-35,0,-12,62,-35)
     star(28,-14,5,'#b75a41')

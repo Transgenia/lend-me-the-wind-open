@@ -1,3 +1,5 @@
+import {inlay,tile as ceramic} from '../oficios/light.js'
+import {piece} from '../oficios/pieces.js'
 import {shipFlag} from './ship-flag.js'
 import {rooftopTabby} from './tabby-space.js'
 import {matchHelm} from './helm-match.js'
@@ -158,13 +160,13 @@ function* sphere(g,i,rnd,compact){
       const x=(j/61-.5)*tau*R,g=point(trim,i,x,side*4.96)
       box(g,wood,0,.124,0,.083,.34,.08)
       if(j%3===0)stone(g,honey,0,.322,0,.105,.11,.115)
-      if(j%5===0)lantern(g,0,.29,0,1.12)
+      if(j%5===0)lantern(g,0,.29,0,1.12,false)
     }
     stroke(trim,wood,Array.from({length:111},(_,k)=>xyz(i,(k/110-.5)*tau*R,side*4.96,.209).toArray()),.029)
     for(let j=0;j<68;j++){
       const g=point(trim,i,j*.553,side*(5.27+rnd()*.52))
       stone(g,[leaf,0x0e5656,mortar[i],0x2d4155][j%4],0,-.068,0,.34+rnd()*.3,.19+rnd()*.42,.55)
-      if(j%4===0)pot(g,0,.124,0,.92,true)
+      if(j%4===0)pot(g,0,.124,0,.92,true,false)
     }
   }
   if(i===0)for(let j=0;j<95;j++){
@@ -219,8 +221,16 @@ function clock(p){
   for(let j=0;j<12;j++)box(p,wood,.301*sin(j*PI/6),.301*cos(j*PI/6),.124,.027,.052,.012).rotation.z=-j*PI/6
   for(const k of [-1,1])blob(p,clay,.31*k,.36,0,.19,.091,.132).rotation.z=-k*.6
 }
-function sign(parent,icon){
+const models={
+  bell:['campana',.77],key:['llave',.86],bird:['paloma',.83],
+  jar:['cantaro',.77],cup:['taza',.71],sun:['sol',.86],
+  clock:['reloj',.89],loaf:['bolillo',.87],stool:['banco',.81]
+}
+function sign(parent,icon,island){
   const g=group(parent)
+  // Ventanas and Tejados reuse the puzzle glyphs for different finds.
+  const model=island<6&&models[icon]
+  if(model&&piece(g,model[0],0,0,0,model[1],0,true))return g
   switch(icon){
     case 'bell':bell(g);g.position.y=.27;break
     case 'clock':clock(g);break
@@ -329,7 +339,7 @@ function nodeArt(root,n,i,hall){
   }else if(n.kind==='find'){
     if(!heldByScene(i,n.bit)){
        const mount=group(groupAt,0,.58,0)
-       const prop=sign(mount,n.icon);prop.scale.multiplyScalar(.79)
+       const prop=sign(mount,n.icon,i);prop.scale.multiplyScalar(.79)
        object=mount
     }
     marker.position.y=heldByScene(i,n.bit)?1.48:1.09
@@ -442,12 +452,14 @@ function room(root,i){
     tile.rotation.x=.1974
   }
   box(g,mortar[i],0,3.42,-4.232,12,4.5,.358)
+  inlay(g,ceramic,0,5.072,-4.042,11.91,.261,46)
   for(let j=-3;j<=3;j++){
     const x=j*1.65
     box(g,wood,x,3.49,-4.01,1.073,2.56,.096)
     box(g,0xf9b452,x,3.51,-3.935,.88,2.29,.087)
     box(g,wood,x,3.52,-3.844,.052,2.31,.094)
     for(let h of [2.99,3.99])box(g,wood,x,h,-3.843,.92,.06,.093)
+    if(Math.abs(j)===(i===4?3:2))piece(g,'jardinera',x,2.32,-3.657,.897)
     halo(g,0xffaf55,3.16,x,3.18,-3.619,.387)
   }
   for(const k of [-1,1]){
@@ -455,7 +467,7 @@ function room(root,i){
       const z=-3.42+j*1.64,p=point(g,i,k*5.94,z,true)
       p.rotation.y=k*PI/2
       arch(p,0,0,0,1.35,2.61,0xffcf8f)
-      lantern(p,0,.06,k*.335,1.48)
+      lantern(p,0,.06,k*.335,1.48,j%2===0)
     }
     link(g,wood,[k*5.65,4.83,-3.97],[k*5.65,3.225,3.95],.084)
     for(let j=0;j<3;j++)pot(g,k*4.82,insideY(.93*j),.93*j,.91,true)
@@ -485,6 +497,8 @@ function room(root,i){
       }
     }
   }
+  const weave=new URL('../oficios/tapete.webp',import.meta.url).href
+  inlay(tiles,weave,0,insideY(0)+.022,0,3.184,3.23,1,.77).rotation.x=.1974-PI/2
   fix(g);fix(tiles)
 }
 
@@ -574,7 +588,7 @@ export function walkSpace(i,compact=false,district=prepareDistrict(i,compact)){
     return dot
   })
   halo(wind,0xffaa4b,.981,0,.043,0,.67)
-  const flag=shipFlag(hull)
+  const {flag,flutter}=shipFlag(hull)
   const patch=group(hull,.029,.064,.018)
   box(patch,0x168b90,0,0,0,.036,.029,.005)
   for(const s of [-1,1])link(patch,ivory,[-.011,s*.009,.005],[.011,-s*.009,.005],.002)
@@ -619,7 +633,7 @@ export function walkSpace(i,compact=false,district=prepareDistrict(i,compact)){
     hull.position.set(film?.ship.x||0,r.y+r.air+(film?.ship.y??.036),film?.ship.z??.035)
     patch.visible=!!r.patched
     flag.visible=!!(film?.depart||film?.landing||film?.pier||flying)
-    flag.rotation.x=.072*sin(t*2.3)
+    if(flag.visible)flutter(t)
     for(const actor of [lia,nico]){
       const key=actor===lia?'lia':'nico',pose=film?.[key]
       const main=actor===leader,walk=pose?pose.walk:sin(r.stride+(main?0:.71))*speed
